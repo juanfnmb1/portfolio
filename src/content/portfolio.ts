@@ -1,0 +1,280 @@
+// =====================================================================
+//  PORTFOLIO CONTENT — edit this file to change anything you read on
+//  the site: your name, links, the five stars, their text and images.
+//
+//  Anything marked  PLACEHOLDER  is a stand-in you should replace.
+//  Search this file for "PLACEHOLDER" to find them all.
+// =====================================================================
+
+// ---------- Types (the "shape" each piece of content must follow) ----------
+
+/** Names of the small icons that can appear inside a skill pill. */
+export type IconName =
+  | 'next'
+  | 'database'
+  | 'code'
+  | 'brain'
+  | 'puzzle'
+  | 'pen'
+  | 'layout'
+  | 'film'
+  | 'cap'
+  | 'spark'
+  | 'compass'
+  | 'layers'
+  | 'plug'
+  | 'webhook'
+  | 'python'
+  | 'bot'
+
+export type Skill = { label: string; icon: IconName }
+
+/**
+ * One picture in an entry's carousel.
+ * - src: file path inside the /public folder (no leading slash),
+ *        e.g. "images/lpt/my-screenshot.png"
+ * - alt: describes the image for screen readers (what's in it)
+ * - caption: the short line shown under the image
+ */
+export type EntryImage = { src: string; alt: string; caption: string }
+
+/** A point on the constellation, in percent of the drawing area (0–100). */
+type Point = { x: number; y: number }
+
+export type Entry = {
+  /** Short unique id, used internally. Lowercase, no spaces. */
+  id: string
+  /** Text next to the star. Use an array to break it onto two lines. */
+  starLabel: string[]
+  /** Where the star sits on desktop and on mobile (percent of the area). */
+  position: { desktop: Point; mobile: Point }
+  /** Big title at the top of the panel. */
+  title: string
+  /** Small spaced-out line under the title. */
+  role: string
+  /** Optional extra line under the role (e.g. a specialization). */
+  detail?: string
+  /** true shows a "Current" badge. */
+  current?: boolean
+  /** Bold one-liner. */
+  headline: string
+  /** One or two sentences shown on the card. */
+  summary: string
+  /** Pills under the summary. Up to about five. */
+  skills: Skill[]
+  /** Longer paragraphs shown in the full (expanded) entry. */
+  body: string[]
+  /** Optional bullet list shown in the full entry. Leave [] to hide it. */
+  highlights: string[]
+  /** Optional carousel images. Leave [] to hide the image area. */
+  images: EntryImage[]
+  /** Optional: shows Email / LinkedIn buttons inside this entry. */
+  showContactLinks?: boolean
+}
+
+// ---------- You ----------
+
+export const profile = {
+  name: 'Juan Fernandez',
+  title: 'Full-Stack Developer',
+  // Used for the browser tab and search-engine description.
+  description:
+    'Juan Fernandez is a full-stack developer at LPT Realty and an M.S. in Computer Science (AI) student at Georgia Tech.',
+}
+
+// ---------- Header links ----------
+// Set `placeholder: false` once you've put in the real value.
+// While a link is still a placeholder, the local dev server shows a small
+// "placeholder" tag next to it so you don't forget (the tag never ships).
+
+export const links = {
+  email: {
+    label: 'Email',
+    // Shown under your title in the header (keep the "mailto:" part).
+    href: 'mailto:juancy2002@gmail.com',
+    placeholder: false,
+  },
+  linkedin: {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/juan-fernandez-b76365115/',
+    placeholder: false,
+  },
+  resume: {
+    label: 'Résumé',
+    // Empty for now, so the Résumé button is hidden everywhere.
+    // When it's ready, paste the Google Drive share link here, e.g.
+    // href: 'https://drive.google.com/file/d/.../view',
+    href: '',
+    placeholder: false,
+  },
+  // GitHub is intentionally NOT shown in the public header.
+}
+
+// ---------- The five stars ----------
+// The order here is the order of the constellation line:
+// LPT → Georgia Tech → Ripley's → UCF → Origin.
+// The first entry is the one selected when the page opens.
+
+export const entries: Entry[] = [
+  {
+    id: 'lpt',
+    starLabel: ['LPT'],
+    position: { desktop: { x: 14, y: 8 }, mobile: { x: 14, y: 8 } },
+    title: 'LPT Realty',
+    role: 'Junior Full Stack Developer',
+    current: true,
+    headline: 'Building software end to end',
+    summary:
+      'I build, test, deploy, and maintain software for real estate teams, from marketing websites and internal dashboards to enterprise applications.',
+    skills: [
+      // Order matters: on a phone only the first one or two fit before you
+      // have to swipe, so the strongest tags go first.
+      { label: 'Agentic AI', icon: 'bot' },
+      { label: 'Full-Stack Development', icon: 'layers' },
+      { label: 'Next.js / React', icon: 'next' },
+      { label: 'Python', icon: 'python' },
+      { label: 'API Integrations', icon: 'plug' },
+      { label: 'Webhooks', icon: 'webhook' },
+    ],
+    // Juan's own copy (12-10). He chose what to share here.
+    body: [
+      'My work at LPT Realty spans from building marketing websites and internal dashboards to contributing to enterprise software at Speculo, an AI company acquired by LPT Aperture Holdings.',
+      'At Speculo, I’ve worked on projects such as building and releasing features that enrich lead data through third-party APIs and developing and testing CRM integrations with platforms like Follow Up Boss. I also help maintain the AI voice agents that call leads and release new versions for clients. I’ve also helped shape decisions about how we store data and improve query performance.',
+      'For FallCon 2026, an event LPT hosts for real estate agents across the company, I helped build a dashboard where staff could check the live schedule, find key event information, and see where help was needed. Vendors could scan attendee badges, and the system automatically emailed each vendor their collected leads at the end of each event day. I also helped build the event’s marketing website to support ticket sales and sponsorships.',
+    ],
+    highlights: [
+      'Plan software architecture and design databases.',
+      'Build features across the stack in TypeScript, Next.js and Python, and integrate services through APIs and webhooks.',
+      'Develop agentic AI features, improving the prompts and tools our voice agents use on live calls with leads.',
+      'Run functional and regression tests, validate API responses, and verify fixes before release.',
+      'Deploy updates and maintain applications in production.',
+      // From his résumé: how he works on a team, and with AI coding tools.
+      'Work in a Git-based team workflow with pull requests and code reviews, using Claude Code and OpenAI Codex to plan, build and debug.',
+    ],
+    images: [
+      {
+        // PLACEHOLDER — conceptual art, not a real LPT screen.
+        src: 'images/lpt/concept-web-app.svg',
+        alt: 'Conceptual illustration of a generic web application layout with a sidebar, cards and a chart. Not an actual LPT Realty product.',
+        caption: 'Conceptual illustration — not an actual LPT Realty product screen.',
+      },
+      {
+        // PLACEHOLDER — conceptual art, not a real LPT system.
+        src: 'images/lpt/concept-api-flow.svg',
+        alt: 'Conceptual illustration of a web app connected to a database and two outside services through APIs. Not an actual LPT Realty system.',
+        caption: 'Conceptual illustration — how a web app, its database and outside APIs fit together.',
+      },
+    ],
+  },
+  {
+    id: 'georgia-tech',
+    starLabel: ['Georgia', 'Tech (M.S.)'],
+    position: { desktop: { x: 44, y: 29 }, mobile: { x: 44, y: 28 } },
+    title: 'Georgia Tech',
+    role: 'Master’s in Computer Science',
+    detail: 'Specialization in Artificial Intelligence',
+    current: true,
+    headline: 'Going deeper on artificial intelligence',
+    summary:
+      'I’m pursuing a master’s in computer science at Georgia Tech, specializing in artificial intelligence.',
+    skills: [
+      { label: 'Artificial intelligence', icon: 'brain' },
+      { label: 'Knowledge-based AI', icon: 'spark' },
+      { label: 'Puzzle-solving agents', icon: 'puzzle' },
+    ],
+    body: [
+      'My coursework includes knowledge-based AI: how an agent can represent what it knows and use that knowledge to reason through problems it hasn’t seen before.',
+      'As a concrete example, I built an agent that solves ARC (Abstraction and Reasoning Corpus) puzzles. It studies a few example input and output grids, works out the rule that turns one into the other, and applies that rule to a new grid.',
+    ],
+    highlights: [],
+    images: [
+      {
+        // PLACEHOLDER — a made-up example puzzle, swap for your own visuals.
+        src: 'images/georgia-tech/arc-examples.svg',
+        alt: 'Illustration of an ARC-style puzzle: two example pairs of small colored grids, each input grid next to its transformed output grid.',
+        caption: 'Placeholder illustration — an ARC-style puzzle gives a few example input → output grids.',
+      },
+      {
+        // PLACEHOLDER
+        src: 'images/georgia-tech/arc-solve.svg',
+        alt: 'Illustration of an agent applying a learned rule to a new test grid to produce its answer.',
+        caption: 'Placeholder illustration — the agent applies the rule it found to a new grid.',
+      },
+    ],
+  },
+  {
+    id: 'ripleys',
+    starLabel: ['Ripley’s'],
+    position: { desktop: { x: 66, y: 50 }, mobile: { x: 68, y: 49 } },
+    title: 'Ripley’s Believe It or Not!',
+    role: 'Junior Web Designer',
+    headline: 'Designing for the web',
+    summary: 'I designed web pages and visuals as a junior web designer.',
+    skills: [
+      { label: 'Web design', icon: 'pen' },
+      { label: 'Page layout', icon: 'layout' },
+    ],
+    // TODO (you): add specifics here — what you designed, tools you used,
+    // anything you're proud of. One or two short paragraphs is plenty.
+    body: [
+      'As a junior web designer at Ripley’s Believe It or Not!, I focused on designing for the web: laying out pages and creating visuals for the screen.',
+    ],
+    // TODO (you): optional bullets, e.g. "Designed landing pages for …"
+    highlights: [],
+    images: [
+      {
+        // PLACEHOLDER — one image shows without carousel arrows.
+        src: 'images/ripleys/web-design-placeholder.svg',
+        alt: 'Placeholder graphic of a web page wireframe.',
+        caption: 'Placeholder — replace with a screenshot of your web design work.',
+      },
+    ],
+  },
+  {
+    id: 'ucf',
+    starLabel: ['UCF (B.A.)'],
+    position: { desktop: { x: 48, y: 71 }, mobile: { x: 50, y: 70 } },
+    title: 'University of Central Florida',
+    role: 'Bachelor’s in Digital Media',
+    detail: 'Web Development focus · Minor in Film',
+    headline: 'Graduated summa cum laude',
+    summary:
+      'I earned a bachelor’s in Digital Media with a focus on web development and a minor in film, graduating summa cum laude.',
+    skills: [
+      { label: 'Web development', icon: 'code' },
+      { label: 'Visual design', icon: 'pen' },
+      { label: 'Film', icon: 'film' },
+    ],
+    body: [
+      'My focus was web development: designing and building for the browser, from layout and visual design to interactive work.',
+      'A minor in film rounded that out with an eye for visual storytelling.',
+    ],
+    highlights: [],
+    images: [], // No images → the image area is hidden for this entry.
+  },
+  {
+    id: 'origin',
+    starLabel: ['Origin'],
+    position: { desktop: { x: 22, y: 90 }, mobile: { x: 20, y: 91 } },
+    title: 'Hi, I’m Juan',
+    role: 'Where it started',
+    headline: 'From design to full-stack development',
+    // PLACEHOLDER — a starting draft built only from the facts above.
+    // Rewrite in your own voice: how you got into this, what you enjoy.
+    summary:
+      'I started out in digital media and web design, and now I build full-stack web applications while studying AI at Georgia Tech.',
+    skills: [
+      { label: 'Design background', icon: 'pen' },
+      { label: 'Full-stack', icon: 'code' },
+      { label: 'AI', icon: 'brain' },
+    ],
+    // PLACEHOLDER — draft paragraphs. Replace with your own story.
+    body: [
+      'My path into software started with design. Studying digital media at UCF taught me to care about how things look and feel on screen, and designing for the web at Ripley’s put that into practice.',
+      'Today I’m a full-stack developer at LPT Realty, building the features, data and integrations behind web applications, and I’m studying artificial intelligence at Georgia Tech to keep going deeper.',
+    ],
+    highlights: [],
+    images: [],
+    showContactLinks: true,
+  },
+]

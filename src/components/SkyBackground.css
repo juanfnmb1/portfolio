@@ -1,0 +1,68 @@
+/* The whole sky is pinned behind the page and never catches clicks. */
+.sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* 100vw = the full window width, INCLUDING any scrollbar. That way the
+     sky stays exactly the same width whether or not a scrollbar is showing
+     (a scrollbar popping in and out used to stretch the sky sideways). */
+  width: 100vw;
+  height: 100lvh; /* same idea for height: see the star canvas below */
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Deep navy at the top, fading slightly lighter toward the bottom. */
+  background:
+    radial-gradient(120% 70% at 72% 0%, #101a40 0%, transparent 60%),
+    linear-gradient(180deg, #03050f 0%, #070c26 45%, #0d1233 80%, #141338 100%);
+}
+
+.sky__stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* "lvh" = the tallest the screen ever gets on a phone (address bar
+     hidden). Using it keeps the star canvas one fixed size, so it never
+     stretches or jumps while you scroll. */
+  height: 100lvh;
+  /* Used when the sky has to repaint for a new screen size: it fades
+     out and back in instead of jumping. */
+  transition: opacity 0.3s ease;
+}
+
+/* A faint cloud of color low in the frame, so the bottom of the sky
+   isn't empty. It fades in near the end of the fly-through intro. */
+.sky__nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 40% at 18% 100%, rgba(120, 80, 190, 0.3), transparent 70%),
+    radial-gradient(45% 34% at 82% 96%, rgba(60, 130, 200, 0.2), transparent 70%),
+    radial-gradient(30% 22% at 55% 104%, rgba(230, 130, 150, 0.16), transparent 70%);
+  /* Fades in after the intro, then slowly "breathes" forever. */
+  animation:
+    sky-fade 1.8s ease-out both,
+    nebula-breathe 16s ease-in-out infinite;
+  animation-delay: calc(var(--intro) - 0.7s), calc(var(--intro) + 1.1s);
+}
+
+/* Slightly darker corners pull the eye toward the middle. */
+.sky__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(2, 3, 10, 0.55) 100%);
+}
+
+@keyframes sky-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nebula-breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}

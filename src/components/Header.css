@@ -1,0 +1,174 @@
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Your name: big serif, like the mockup. */
+.site-header__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 560;
+  /* Sized so the name stays on one line on phones. */
+  font-size: clamp(1.45rem, 6.6vw, 2rem);
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(5, 8, 22, 0.8);
+}
+
+/* "FULL-STACK DEVELOPER", widely spaced. */
+.site-header__title {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* Your email, right under the title. */
+.site-header__email {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+.site-header__email:hover {
+  color: var(--gold-bright);
+}
+.site-header__email:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (min-width: 900px) {
+  .site-header__email {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+}
+
+.site-header__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  margin-top: -4px;
+}
+
+.header-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 6px;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.header-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* On phones, Email and LinkedIn shrink to icons to save room
+   (screen readers still hear the words). */
+.header-link--icon-on-mobile {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+.header-link--icon-on-mobile .header-link__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Résumé keeps its underline, as in the mockup. */
+.header-link--resume span:first-child {
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 2px;
+}
+.header-link:hover {
+  color: var(--gold-bright);
+}
+
+@media (min-width: 900px) {
+  .site-header__name {
+    font-size: clamp(3.4rem, 5.4vw, 5rem);
+  }
+  .site-header__title {
+    margin-top: 14px;
+    font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+    letter-spacing: 0.34em;
+  }
+  .site-header__links {
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .header-link {
+    font-size: 1.25rem;
+  }
+  /* On desktop, show the words next to the icons. */
+  .header-link--icon-on-mobile {
+    width: auto;
+  }
+  .header-link--icon-on-mobile .header-link__text {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .header-link--resume {
+    font-size: 1.45rem;
+  }
+}
+
+/* Dev-only reminder tag (see PlaceholderTag in Header.tsx). */
+.placeholder-tag {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #ff5c8a;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  pointer-events: none;
+}
+/* On phones there's no room for the word, so it becomes a pink dot. */
+@media (max-width: 899px) {
+  .placeholder-tag {
+    top: 2px;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+}

@@ -1,0 +1,370 @@
+/* ---------- Title area ---------- */
+.entry__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.entry__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 560;
+  font-size: 1.85rem;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* Small "Current" chip next to the title. */
+.entry__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 200, 120, 0.45);
+  background: rgba(255, 190, 100, 0.1);
+  color: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.entry__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* "JUNIOR FULL STACK DEVELOPER" — spaced-out caps. */
+.entry__role {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.entry__detail {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.entry__rule {
+  margin: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Headline + summary ---------- */
+.entry__headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 560;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.entry__summary {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Skill pills ---------- */
+.entry__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill--link {
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.pill--link:hover {
+  border-color: var(--gold);
+  background: rgba(255, 190, 100, 0.08);
+}
+.pill--link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Longer text (full view only) ---------- */
+.entry__body {
+  margin-top: 24px;
+}
+.entry__body p {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.entry__highlights {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.entry__highlights li {
+  position: relative;
+  padding-left: 22px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+/* Tiny gold star used as the bullet. */
+.entry__highlights li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  color: var(--gold);
+  font-size: 0.8em;
+}
+
+.entry__contact {
+  margin-top: 28px;
+}
+.entry__contact-label {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.entry__contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Bigger sizes for the desktop panel ---------- */
+@media (min-width: 900px) {
+  .entry--full .entry__title {
+    font-size: clamp(2.8rem, 4.4vw, 4.2rem);
+  }
+  .entry--full .entry__role {
+    margin-top: 16px;
+    font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+    letter-spacing: 0.3em;
+  }
+  .entry--full .entry__detail {
+    font-size: 1.1rem;
+  }
+  .entry--full .entry__rule {
+    margin: 24px 0 26px;
+  }
+  .entry--full .entry__headline {
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+  }
+  .entry--full .entry__summary {
+    margin-top: 12px;
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  }
+  .entry--full .entry__skills {
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .entry--full .pill {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 0.98rem;
+  }
+  .entry--full .entry__body {
+    margin-top: 32px;
+  }
+  .entry--full .entry__body p {
+    font-size: 1.12rem;
+  }
+}
+
+/* The mobile full-screen view gets a slightly larger title. */
+@media (max-width: 899px) {
+  .entry--full .entry__title {
+    font-size: 2.3rem;
+  }
+}
+
+/* ---------- Compact phone card: tighter so it fits on the first screen ---------- */
+.entry--compact .entry__title {
+  font-size: 1.6rem;
+}
+.entry--compact .entry__badge {
+  font-size: 0.62rem;
+  padding: 2px 8px 2px 7px;
+}
+.entry--compact .entry__role {
+  margin-top: 8px;
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+}
+/* The extra line (e.g. a specialization) only shows in the full view. */
+.entry--compact .entry__detail {
+  display: none;
+}
+.entry--compact .entry__rule {
+  margin: 12px 0;
+}
+/* Keep the card tidy: summary on two lines at most (ending in … if
+   longer). The full text is in "Read more". */
+.entry--compact .entry__summary {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* Small enough that three pills fit on one row on a typical phone. */
+.entry--compact .entry__skills {
+  gap: 5px;
+  margin-top: 14px;
+  /* Always one row. If the pills are wider than the card you can swipe
+     them sideways; the right edge fades out as a hint. */
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+  padding-right: 24px;
+}
+.entry--compact .entry__skills::-webkit-scrollbar {
+  display: none;
+}
+.entry--compact .pill {
+  flex: none;
+}
+.entry--compact .pill {
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 9px;
+  font-size: 0.7rem;
+}
+.entry--compact .pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------------------------------------------------------------------
+   FUSION REVEAL — plays every time you switch stars (and when the phone
+   "Read more" view opens).
+   Each line of the entry starts with two colored ghosts (one cyan,
+   one pink) pulled apart sideways. They slide together and "fuse" into
+   the white text, which stays sharp throughout. Lines go one after another, top to bottom.
+   --------------------------------------------------------------------- */
+.entry > * {
+  animation: fuse-in 0.8s ease-out both;
+  /* --n is the line number, set just below. 70ms between lines. */
+  animation-delay: calc(0.08s + var(--n, 8) * 70ms);
+}
+.entry > :nth-child(1) { --n: 0; }
+.entry > :nth-child(2) { --n: 1; }
+.entry > :nth-child(3) { --n: 2; }
+.entry > :nth-child(4) { --n: 3; }
+.entry > :nth-child(5) { --n: 4; }
+.entry > :nth-child(6) { --n: 5; }
+.entry > :nth-child(7) { --n: 6; }
+.entry > :nth-child(8) { --n: 7; }
+
+/* No blur and no bright flash (those were harsh on the eyes): the text
+   stays sharp the whole time. It simply fades up while a cyan copy and a
+   pink copy drift in from each side and merge into it. */
+@keyframes fuse-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+    text-shadow:
+      -12px 0 0 rgba(110, 215, 255, 0.55),
+      12px 0 0 rgba(255, 120, 215, 0.55);
+  }
+  60% {
+    opacity: 1;
+    text-shadow:
+      -2px 0 0 rgba(110, 215, 255, 0.4),
+      2px 0 0 rgba(255, 120, 215, 0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    text-shadow:
+      0 0 0 rgba(110, 215, 255, 0),
+      0 0 0 rgba(255, 120, 215, 0);
+  }
+}
+
+/* The divider line shoots across from the left like a beam of light. */
+.entry > .entry__rule {
+  transform-origin: left center;
+  animation-name: beam-in;
+}
+@keyframes beam-in {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+    border-top-color: rgba(140, 225, 255, 1);
+    box-shadow: 0 0 14px 1px rgba(140, 225, 255, 0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1);
+    border-top-color: rgba(140, 225, 255, 1);
+    box-shadow: 0 0 14px 1px rgba(140, 225, 255, 0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+    box-shadow: 0 0 0 0 rgba(140, 225, 255, 0);
+  }
+}
+
+/* Skill pills pop in one by one after their row arrives. */
+.entry__skills .pill {
+  animation: pill-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  animation-delay: calc(0.5s + var(--p, 0) * 90ms);
+}
+.entry__skills .pill:nth-child(2) { --p: 1; }
+.entry__skills .pill:nth-child(3) { --p: 2; }
+.entry__skills .pill:nth-child(4) { --p: 3; }
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+    border-color: rgba(140, 225, 255, 1);
+    box-shadow: 0 0 16px rgba(140, 225, 255, 0.8);
+  }
+}

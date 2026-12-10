@@ -1,0 +1,148 @@
+/* ---------------------------------------------------------------------
+   Site-wide basics: colors, fonts and a few helpers.
+   Change the colors here and they update everywhere.
+   --------------------------------------------------------------------- */
+:root {
+  --text: #f3f1ea; /* main text: warm white */
+  --text-soft: rgba(243, 241, 234, 0.86);
+  --text-muted: rgba(225, 228, 245, 0.72);
+  --gold: #f2b45a; /* selected star + accents */
+  --gold-bright: #ffcf80;
+  --line: rgba(255, 255, 255, 0.16);
+  --glass: rgba(16, 22, 52, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* How long the fly-through-space intro runs before the page content
+     appears. Keep in sync with INTRO_MS in SkyBackground.tsx. */
+  --intro: 1.9s;
+
+  color-scheme: dark;
+  color: var(--text);
+  background: #050816;
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+/* The entrance animations slide and stretch things in from off-screen.
+   Without this, that would briefly make the page "wider" than the window
+   and flash a scrollbar during the intro. */
+html {
+  overflow-x: clip;
+}
+
+/* Turned on while the phone "Read more" view is open, so the page
+   behind it can't scroll (its position is kept). */
+html.is-locked {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Text that only screen readers hear. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect "reduce motion": no slides, fades or pulsing anywhere.
+   (The star twinkling is also switched off in SkyBackground.tsx.) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --intro: 0s; /* no intro: everything is simply there */
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Page-load entrance ----------
+   After the fly-through intro, pieces of the page "drop out of warp" one
+   after another: each one streaks in stretched, blurred and over-bright,
+   then snaps into focus. Add class="arrive" and set --order (0, 1, 2…)
+   to queue an element. "arrive--right" streaks in from the right instead. */
+.arrive {
+  transform-origin: left center;
+  animation: warp-in 0.85s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+  animation-delay: calc(var(--intro) - 0.35s + var(--order, 0) * 0.14s);
+}
+.arrive--right {
+  transform-origin: right center;
+  --from-x: 70px;
+}
+@keyframes warp-in {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--from-x, -70px)) scaleX(2.4);
+    filter: blur(14px) brightness(3.5);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(1px) brightness(2);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* The info panel "powers on" like a hologram: a thin bright line of
+   light appears, then opens up and down into the full panel. */
+.arrive--panel {
+  transform-origin: center;
+  animation-name: panel-open;
+  animation-duration: 1s;
+  /* "backwards" = hidden before it starts, but once finished the effect is
+     fully removed, so the panel's frosted blur of the sky keeps working. */
+  animation-fill-mode: backwards;
+}
+@keyframes panel-open {
+  0% {
+    opacity: 0;
+    clip-path: inset(49.5% 0 49.5% 0);
+    transform: scaleX(0.15);
+    filter: brightness(4);
+  }
+  30% {
+    opacity: 1;
+    clip-path: inset(49.5% 0 49.5% 0);
+    transform: scaleX(1);
+    filter: brightness(4);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(-15% -15% -15% -15%);
+    transform: none;
+    filter: brightness(1);
+  }
+}
