@@ -20,17 +20,31 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
   const reducedMotion = usePrefersReducedMotion()
   const multiple = images.length > 1
 
-  // Figure out which slide is showing whenever the track is scrolled
-  // (by a swipe, a button, or the keyboard).
+  // Figure out which slide is showing once the track STOPS moving
+  // (after a swipe, a button, or the keyboard). Reading it mid-scroll made
+  // the caption flip back and forth while the slide was still sliding.
   useEffect(() => {
     const track = trackRef.current
     if (!track || !multiple) return
-    const onScroll = () => {
+    let settleTimer = 0
+    const settle = () => {
+      window.clearTimeout(settleTimer)
       const i = Math.round(track.scrollLeft / track.clientWidth)
       setIndex(Math.max(0, Math.min(images.length - 1, i)))
     }
+    // Browsers with a "scroll finished" event tell us directly; for the
+    // rest, wait until no scroll has happened for a short moment.
+    const onScroll = () => {
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(settle, 120)
+    }
     track.addEventListener('scroll', onScroll, { passive: true })
-    return () => track.removeEventListener('scroll', onScroll)
+    track.addEventListener('scrollend', settle)
+    return () => {
+      window.clearTimeout(settleTimer)
+      track.removeEventListener('scroll', onScroll)
+      track.removeEventListener('scrollend', settle)
+    }
   }, [images.length, multiple])
 
   if (images.length === 0) return null
@@ -111,7 +125,9 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
 
       <div className="carousel__footer">
         {/* The caption updates as you move between images. */}
-        <p className="carousel__caption" aria-live={multiple ? 'polite' : undefined}>
+        {/* key = the image, so a new caption softly fades in instead of
+            the text snapping in place. */}
+        <p key={current.src} className="carousel__caption" aria-live={multiple ? 'polite' : undefined}>
           {current.caption}
         </p>
         {multiple && (

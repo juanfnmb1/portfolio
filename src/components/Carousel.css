@@ -91,6 +91,15 @@
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--text-muted);
+  /* Always room for two lines, so a shorter or longer caption never
+     makes the content around it jump. */
+  min-height: calc(1.45em * 2);
+  animation: caption-in 0.35s ease-out both;
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .carousel__dots {
