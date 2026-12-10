@@ -147,7 +147,7 @@ export const entries: Entry[] = [
       'Build features across the stack in TypeScript, Next.js and Python, and integrate services through APIs and webhooks.',
       'Develop agentic AI features across voice calls, text messages and email follow-ups, improving the prompts and tools the agents use with leads.',
       'Run functional and regression tests, validate API responses, and verify fixes before release.',
-      'Deploy updates and maintain applications in production.',
+      'Help maintain live production apps and work with customer support to fix bugs users report.',
       // From his résumé: how he works on a team, and with AI coding tools.
       'Work in a Git-based team workflow with pull requests and code reviews, using Claude Code and OpenAI Codex to plan, build and debug.',
     ],
