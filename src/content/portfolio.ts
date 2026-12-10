@@ -145,7 +145,7 @@ export const entries: Entry[] = [
     highlights: [
       'Plan software architecture and design databases.',
       'Build features across the stack in TypeScript, Next.js and Python, and integrate services through APIs and webhooks.',
-      'Develop agentic AI features, improving the prompts and tools our voice agents use on live calls with leads.',
+      'Develop agentic AI features across voice calls, text messages and email follow-ups, improving the prompts and tools the agents use with leads.',
       'Run functional and regression tests, validate API responses, and verify fixes before release.',
       'Deploy updates and maintain applications in production.',
       // From his résumé: how he works on a team, and with AI coding tools.
