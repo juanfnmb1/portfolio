@@ -152,7 +152,7 @@ export const entries: Entry[] = [
     current: true,
     headline: 'Building software end to end',
     summary:
-      'I build, test, deploy, and maintain software for real estate teams, from marketing websites and internal dashboards to enterprise applications.',
+      'I build, test, deploy, and maintain software across the organization, ranging from marketing websites and internal dashboards to enterprise applications.',
     skills: [
       // Order matters: on a phone only the first one or two fit before you
       // have to swipe, so the strongest tags go first.
