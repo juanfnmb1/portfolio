@@ -33,6 +33,9 @@ function nearestSlide(track: HTMLElement, count: number): number {
 export function Carousel({ images, label }: { images: EntryImage[]; label: string }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
+  // The same index, readable inside the resize watcher below without
+  // restarting it every time the slide changes.
+  const indexRef = useRef(0)
   const reducedMotion = usePrefersReducedMotion()
   const multiple = images.length > 1
 
@@ -61,6 +64,27 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
       track.removeEventListener('scrollend', settle)
     }
   }, [images.length, multiple])
+
+  useEffect(() => {
+    indexRef.current = index
+  }, [index])
+
+  // When the carousel changes width (turning a phone sideways and back,
+  // leaving a full-screen video), the browser keeps the old scroll position
+  // in pixels, and the slides can end up half on, half off. Jump straight
+  // back to the slide you were on whenever the width changes.
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track || !multiple) return
+    let lastWidth = track.clientWidth
+    const observer = new ResizeObserver(() => {
+      if (track.clientWidth === lastWidth) return
+      lastWidth = track.clientWidth
+      track.scrollTo({ left: slideOffset(track, indexRef.current), behavior: 'instant' })
+    })
+    observer.observe(track)
+    return () => observer.disconnect()
+  }, [multiple])
 
   // When you move to another slide, stop any video that was playing on the
   // slide you left, so it doesn't keep talking off-screen.
