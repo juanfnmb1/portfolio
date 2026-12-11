@@ -2,14 +2,27 @@
 .constellation {
   position: relative;
   width: 100%;
-  /* On phones: as tall as possible while leaving room for the card below. */
-  height: clamp(220px, calc(100svh - 538px), 360px);
+  /* On phones: grows to fill the free space (see .layout__sky in App.css),
+     never shorter than 216px or taller than 360px. */
+  flex: 1 1 auto;
+  min-height: 216px;
+  max-height: 360px;
+}
+/* Tablets have more room, so the constellation can be a bit taller. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .constellation {
+    max-height: 440px;
+  }
 }
 
 @media (min-width: 900px) {
   .constellation {
     height: var(--const-h);
     max-width: 620px;
+    /* Undo the phone sizing rules above. */
+    flex: none;
+    min-height: 0;
+    max-height: none;
   }
 }
 
