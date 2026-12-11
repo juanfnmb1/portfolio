@@ -2,6 +2,7 @@ import type { Entry } from '../content/portfolio'
 import { links } from '../content/portfolio'
 import { asset } from '../lib/asset'
 import { Carousel } from './Carousel'
+import { Embed } from './Embed'
 import { PlaceholderTag } from './Header'
 import { Icon } from './Icon'
 import './EntryContent.css'
@@ -74,18 +75,7 @@ export function EntryContent({ entry, variant, titleId }: Props) {
           <Carousel key={entry.id} images={entry.images} label={entry.title} />
 
           {/* An embedded post (LinkedIn etc.). Loads only when scrolled near. */}
-          {entry.embed && (
-            <figure className="entry__embed">
-              <iframe
-                src={entry.embed.src}
-                title={entry.embed.title}
-                height={entry.embed.height}
-                loading="lazy"
-                allowFullScreen
-              />
-              <figcaption>{entry.embed.caption}</figcaption>
-            </figure>
-          )}
+          {entry.embed && <Embed embed={entry.embed} />}
 
           {entry.showContactLinks && <ContactLinks />}
         </>

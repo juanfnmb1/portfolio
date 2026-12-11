@@ -14,6 +14,22 @@ import './Carousel.css'
 // Swiping uses the browser's own scroll-snapping, so it feels native.
 // ---------------------------------------------------------------------
 
+// Slide positions are measured, not computed from the width: slides can be a
+// fraction of a pixel wide, and width × index drifts off by a pixel or so.
+function slideOffset(track: HTMLElement, i: number): number {
+  const slide = track.children[i] as HTMLElement | undefined
+  if (!slide) return 0
+  return slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft
+}
+
+function nearestSlide(track: HTMLElement, count: number): number {
+  let best = 0
+  for (let i = 1; i < count; i++) {
+    if (Math.abs(slideOffset(track, i) - track.scrollLeft) < Math.abs(slideOffset(track, best) - track.scrollLeft)) best = i
+  }
+  return best
+}
+
 export function Carousel({ images, label }: { images: EntryImage[]; label: string }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
@@ -29,8 +45,7 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
     let settleTimer = 0
     const settle = () => {
       window.clearTimeout(settleTimer)
-      const i = Math.round(track.scrollLeft / track.clientWidth)
-      setIndex(Math.max(0, Math.min(images.length - 1, i)))
+      setIndex(nearestSlide(track, images.length))
     }
     // Browsers with a "scroll finished" event tell us directly; for the
     // rest, wait until no scroll has happened for a short moment.
@@ -49,22 +64,26 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
 
   if (images.length === 0) return null
 
-  const goTo = (i: number) => {
+  // Move one image left (-1) or right (+1). The counter and caption are NOT
+  // updated here: they update once the slide stops (see the effect above).
+  // Updating them mid-glide re-rendered the carousel, and on phones that
+  // interrupted the scroll so the image landed one press late.
+  const step = (direction: number) => {
     const track = trackRef.current
     if (!track) return
-    const target = Math.max(0, Math.min(images.length - 1, i))
-    track.scrollTo({ left: target * track.clientWidth, behavior: reducedMotion ? 'auto' : 'smooth' })
-    setIndex(target)
+    const from = nearestSlide(track, images.length)
+    const target = Math.max(0, Math.min(images.length - 1, from + direction))
+    track.scrollTo({ left: slideOffset(track, target), behavior: reducedMotion ? 'auto' : 'smooth' })
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (!multiple) return
     if (event.key === 'ArrowRight') {
       event.preventDefault()
-      goTo(index + 1)
+      step(1)
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault()
-      goTo(index - 1)
+      step(-1)
     }
   }
 
@@ -112,7 +131,7 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
             <button
               type="button"
               className="carousel__arrow carousel__arrow--prev"
-              onClick={() => goTo(index - 1)}
+              onClick={() => step(-1)}
               disabled={index === 0}
               aria-label="Previous image"
             >
@@ -121,7 +140,7 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
             <button
               type="button"
               className="carousel__arrow carousel__arrow--next"
-              onClick={() => goTo(index + 1)}
+              onClick={() => step(1)}
               disabled={index === images.length - 1}
               aria-label="Next image"
             >

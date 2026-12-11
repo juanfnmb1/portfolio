@@ -372,21 +372,23 @@
 /* ---- Embedded post (e.g. a LinkedIn video) ---- */
 .entry__embed {
   margin: 28px 0 0;
-  /* Lets the frame below size itself from this box's width. */
-  container-type: inline-size;
 }
-.entry__embed iframe {
-  display: block;
+/* The visible box: its height follows the shrunken post (set in Embed.tsx). */
+.entry__embed-box {
+  position: relative;
   width: 100%;
-  max-width: 504px; /* LinkedIn's own embed width */
   margin: 0 auto;
-  border: 0;
-  border-radius: 14px;
+  overflow: hidden;
+  border-radius: 12px;
   background: #fff;
-  /* LinkedIn's video shrinks with the width but the text around it doesn't,
-     so the post is about (its width + 371px) tall. Without this, narrow
-     phones get an empty white strip at the bottom. */
-  height: calc(min(100cqw, 504px) + 371px);
+}
+/* The post itself, at full size, shrunk from its top-left corner. */
+.entry__embed-box iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: top left;
 }
 .entry__embed figcaption {
   margin-top: 10px;
@@ -394,4 +396,5 @@
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--text-muted);
+  text-align: center;
 }

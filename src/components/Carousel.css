@@ -13,6 +13,9 @@
 /* A horizontal strip of slides that snaps one image at a time. */
 .carousel__track {
   display: flex;
+  /* A thin dark gap between images, so a slide that stops a hair off never
+     shows a sliver of the next picture, only background. */
+  gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;

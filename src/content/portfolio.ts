@@ -245,24 +245,24 @@ export const entries: Entry[] = [
       {
         src: 'images/ripleys/ripleys-locations.webp',
         alt: 'The Ripley’s website’s Explore our Locations page, with attraction cards on the left and a map of locations across North America on the right.',
-        caption: 'The Ripley’s website, supporting over 80 attractions worldwide.',
+        caption: 'The Ripley’s website, which I helped develop and maintain across 80+ attractions worldwide.',
         href: 'https://www.ripleys.com/',
       },
       {
         src: 'images/ripleys/shark-week.webp',
         alt: 'Shark Week landing page for Ripley’s Aquarium of Myrtle Beach, with sharks swimming over a reef in the header.',
-        caption: 'Shark Week landing page I built for Ripley’s Aquarium of Myrtle Beach, a partnership with the Discovery Channel.',
+        caption: 'A Shark Week landing page I developed for Ripley’s Aquarium of Myrtle Beach, in partnership with the Discovery Channel.',
       },
       {
         src: 'images/ripleys/canada-day.webp',
         alt: 'Canada Day promotion page for Ripley’s Aquarium of Canada, with a red maple leaf header.',
-        caption: 'Canada Day promotion page for Ripley’s Aquarium of Canada.',
+        caption: 'A Canada Day landing page I developed for Ripley’s Aquarium of Canada.',
       },
     ],
     embed: {
       src: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7407217633978241025?collapsed=1',
       title: 'LinkedIn post: my edit of Ripley’s marketing videos I appeared in',
-      caption: 'An edit I made of several Ripley’s marketing videos I was in, shared on LinkedIn.',
+      caption: 'An edit of Ripley’s marketing videos I appeared in, posted on LinkedIn.',
       height: 875,
     },
   },
@@ -326,6 +326,5 @@ export const entries: Entry[] = [
         caption: 'A website designed for a financial advisory firm serving college football players, with a focus on NIL opportunities and financial education.',
       },
     ],
-    showContactLinks: true,
   },
 ]
