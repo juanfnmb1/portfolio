@@ -30,7 +30,7 @@
 /* Phones and tablets: the sky area fills all the space between the header
    and the card, and the constellation sits centered in it, so the gap above
    the stars always matches the gap below on any screen height. */
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 500px) {
   .layout__sky {
     flex: 1;
     display: flex;
@@ -60,7 +60,7 @@
 }
 
 /* ---------- Desktop: constellation left, panel right ---------- */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .page {
     padding: clamp(28px, 4vh, 48px) clamp(32px, 5vw, 88px) 40px;
   }

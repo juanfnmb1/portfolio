@@ -15,7 +15,7 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .constellation {
     height: var(--const-h);
     max-width: 620px;
@@ -194,7 +194,7 @@
   transition: background-size 0.4s ease;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .star__label {
     font-size: 1.6rem;
   }

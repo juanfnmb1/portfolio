@@ -182,7 +182,7 @@
 /* Phones: the dots and "1 / 3" get their own row above the caption, so
    every caption starts at the same spot and uses the full width, whether or
    not it has a bold title. */
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 500px) {
   .carousel__footer {
     flex-direction: column-reverse;
     align-items: stretch;

@@ -22,5 +22,8 @@ export function usePrefersReducedMotion(): boolean {
 
 // true on wide screens, where we show the big side panel instead of the card.
 export function useIsDesktop(): boolean {
-  return useMediaQuery('(min-width: 900px)')
+  // Wide AND tall enough. A big phone turned sideways can be over 900px wide
+  // but only ~430px tall; it keeps the phone layout (and its open
+  // Read more view) instead of flipping to the desktop one.
+  return useMediaQuery('(min-width: 900px) and (min-height: 501px)')
 }
