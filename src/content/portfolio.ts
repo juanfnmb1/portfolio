@@ -364,17 +364,20 @@ export const entries: Entry[] = [
       {
         src: 'images/early-work/my-design-usa.webp',
         alt: 'My Design USA “Sobre Nosotros” (About Us) page in Spanish, with a description of the brand and a black-and-white graduation photo of Juan.',
+        title: 'My Design USA',
         caption: 'My independent freelance brand, created to help small businesses establish their online presence through web design, branding, and digital services.',
         href: 'https://coffeecornersite.my.canva.site/my-design-usa',
       },
       {
         src: 'images/early-work/genuine-auto-sale.webp',
         alt: 'Genuine Auto Sale website home page, with a banner of cars, a featured blue sedan, and English and Spanish taglines.',
+        title: 'Genuine Auto Sale',
         caption: 'A bilingual website designed for a local car dealership to showcase its vehicle inventory and business information.',
       },
       {
         src: 'images/early-work/pinnacle-legacy-advisors.webp',
         alt: 'Pinnacle Legacy Advisors page titled “What is NIL?”, with an explanation of name, image and likeness next to a photo of a football player catching a pass.',
+        title: 'Pinnacle Legacy Advisors',
         caption: 'A website designed for a financial advisory firm serving college football players, with a focus on Name, Image, and Likeness (NIL) opportunities and financial education.',
       },
     ],
