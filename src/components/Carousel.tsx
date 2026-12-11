@@ -62,6 +62,16 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
     }
   }, [images.length, multiple])
 
+  // When you move to another slide, stop any video that was playing on the
+  // slide you left, so it doesn't keep talking off-screen.
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    Array.from(track.children).forEach((slide, i) => {
+      if (i !== index) slide.querySelector('video')?.pause()
+    })
+  }, [index])
+
   if (images.length === 0) return null
 
   // Move one image left (-1) or right (+1). The counter and caption are NOT
@@ -113,7 +123,18 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
               aria-label={multiple ? `${i + 1} of ${images.length}` : undefined}
               aria-hidden={multiple && i !== index ? true : undefined}
             >
-              {img.href ? (
+              {img.video ? (
+                // Video slide: shows the still picture until you press play,
+                // and only downloads the video once you do.
+                <video
+                  src={asset(img.video)}
+                  poster={asset(img.src)}
+                  controls
+                  preload="none"
+                  playsInline
+                  aria-label={img.alt}
+                />
+              ) : img.href ? (
                 // Linked image: opens the site in a new tab, with a small hint badge.
                 <a className="carousel__link" href={img.href} target="_blank" rel="noreferrer" aria-label={`${img.alt} (opens the site in a new tab)`}>
                   <img src={asset(img.src)} alt="" loading="lazy" draggable={false} />

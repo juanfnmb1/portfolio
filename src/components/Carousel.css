@@ -48,6 +48,15 @@
   user-select: none;
 }
 
+/* A video slide: same frame as a picture. */
+.carousel__slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #05071a;
+}
+
 /* A clickable image (one with a link) */
 .carousel__link {
   position: relative;

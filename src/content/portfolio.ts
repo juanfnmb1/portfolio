@@ -52,6 +52,11 @@ export type EntryImage = {
   title?: string
   /** Optional: clicking the image opens this web page in a new tab. */
   href?: string
+  /**
+   * Optional: a video file (inside /public) to play in this slide.
+   * When set, src is the still picture shown before it plays.
+   */
+  video?: string
 }
 
 /**
@@ -191,10 +196,11 @@ export const entries: Entry[] = [
         caption: 'At FallCon in Lakeland, Florida, supporting the internal FallCon dashboard our team developed to help run operations at the event.',
       },
       {
-        src: 'images/lpt/speculo.webp',
-        alt: 'Speculo website home page reading "Meet the smartest AI in real estate," with a phone showing the AI assistant and lead response stats around it.',
-        caption: 'Speculo, an AI lead engagement platform for real estate agents. As part of its acquisition by LPT Aperture Holdings, I had the opportunity to work with the Speculo development team on multiple projects across the entire software development lifecycle.',
-        href: 'https://www.speculo.ai/',
+        src: 'videos/voice-agent-demo-poster.webp',
+        video: 'videos/voice-agent-demo.mp4',
+        alt: 'Video of a test call: an AI voice agent calls a lead, played by me, with the live transcript shown on screen.',
+        title: 'AI Voice Agent Demo',
+        caption: 'A demo of one of Speculo’s AI voice agents, with me playing the lead on a test call. Speculo is an AI lead engagement platform for real estate agents, acquired by LPT Aperture Holdings, and I’ve worked with its development team on multiple projects across the entire software development lifecycle.',
       },
     ],
   },
