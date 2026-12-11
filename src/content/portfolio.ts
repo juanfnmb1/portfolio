@@ -246,7 +246,7 @@ export const entries: Entry[] = [
         src: 'images/georgia-tech/phishing-sim.webp',
         alt: 'Mock job posting page for a Principal Platform Engineer role, made for a classroom phishing simulation.',
         title: 'Cybersecurity & Social Engineering Simulation',
-        caption: 'A mock landing page created as part of a controlled academic phishing simulation, designed to imitate a legitimate job opportunity and demonstrate how malicious actors use social engineering to deceive users. The simulation was conducted solely for educational purposes.',
+        caption: 'A mock landing page our team created as part of a controlled academic phishing simulation. It was designed to imitate a legitimate job opportunity and demonstrate how malicious actors could use social engineering to deceive users. The simulation was conducted solely for educational purposes.',
       },
     ],
   },
