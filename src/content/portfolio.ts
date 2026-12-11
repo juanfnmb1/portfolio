@@ -337,8 +337,8 @@ export const entries: Entry[] = [
       {
         src: 'images/ucf/graduation.webp',
         alt: 'Juan in a cap and gown with a gold Summa Cum Laude cord and UCF stole, holding his diploma in front of a UCF Alumni backdrop.',
-        title: 'Summa Cum Laude Graduate',
-        caption: 'Graduation day at UCF, May 2025.',
+        title: 'UCF Graduation',
+        caption: 'Celebrating the completion of my bachelor’s degree in May 2025.',
       },
       {
         src: 'images/ucf/thriftly-home.webp',
