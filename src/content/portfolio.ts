@@ -164,8 +164,8 @@ export const entries: Entry[] = [
     ],
     // Juan's own copy (12-10). He chose what to share here.
     body: [
-      'My work at LPT Realty spans from building marketing websites and internal dashboards to contributing to enterprise software at Speculo, an AI company acquired by LPT Aperture Holdings.',
-      'At Speculo, I’ve worked on projects such as building and releasing features that enrich lead data through third-party APIs and developing and testing CRM integrations with platforms like Follow Up Boss. I also help maintain the AI voice agents that call leads and release new versions for clients. I’ve also helped shape decisions about how we store data and improve query performance.',
+      'My work at LPT Realty ranges from building marketing websites and internal dashboards to contributing to enterprise software at Speculo, an AI company acquired by LPT Aperture Holdings.',
+      'At Speculo, I’ve worked on projects such as building and releasing features that enrich lead data through third-party APIs and developing and testing CRM integrations with platforms like Follow Up Boss. I also help maintain the AI voice agents that call leads and release new versions for clients. I’ve contributed to backend architecture decisions involving data storage and query performance.',
       'For FallCon 2026, an event LPT hosts for real estate agents across the company, I helped build a dashboard where staff could check the live schedule, find key event information, and see where help was needed. Vendors could scan attendee badges, and the system automatically emailed each vendor their collected leads at the end of each event day. I also helped build the event’s marketing website to support ticket sales and sponsorships.',
     ],
     highlights: [
@@ -181,7 +181,7 @@ export const entries: Entry[] = [
       {
         src: 'images/lpt/fallcon-website.webp',
         alt: 'FallCon Legacy promotional website by LPT Realty, with the headline "Your definition of success gets written here," a Purchase Tickets button and the event dates in Lakeland, Florida.',
-        caption: 'A FallCon promotional website I helped build to attract clients and sponsors, working on both its frontend and backend components.',
+        caption: 'A FallCon promotional website I helped build to support ticket sales and attract sponsors, working on both its frontend and backend components.',
       },
       {
         src: 'images/lpt/fallcon-event.webp',
@@ -191,7 +191,7 @@ export const entries: Entry[] = [
       {
         src: 'images/lpt/speculo.webp',
         alt: 'Speculo website home page reading "Meet the smartest AI in real estate," with a phone showing the AI assistant and lead response stats around it.',
-        caption: 'Speculo, an AI lead engagement platform for real estate agents. As part of its acquisition by LPT Aperture Holdings, I got to work with the Speculo development team on multiple projects across the entire software development cycle.',
+        caption: 'Speculo, an AI lead engagement platform for real estate agents. As part of its acquisition by LPT Aperture Holdings, I had the opportunity to work with the Speculo development team on multiple projects across the entire software development lifecycle.',
         href: 'https://www.speculo.ai/',
       },
     ],
@@ -211,14 +211,14 @@ export const entries: Entry[] = [
     skills: [
       { label: 'Artificial Intelligence', icon: 'brain' },
       { label: 'Software Engineering & Architecture', icon: 'layers' },
-      { label: 'Computational Reasoning & Problem-Solving', icon: 'puzzle' },
+      { label: 'Computational Reasoning', icon: 'puzzle' },
       { label: 'Cybersecurity', icon: 'shield' },
-      { label: 'Applied Computer Science', icon: 'code' },
+      { label: 'Cognitive Science & Theory', icon: 'spark' },
     ],
     body: [
       'Throughout my master’s program, I have worked on projects ranging from the architecture and development of full-stack software systems to the creation of intelligent agents capable of solving complex visual reasoning puzzles.',
       'My coursework has also introduced me to software applications in healthcare, cybersecurity policies, social engineering, and cognitive science, where I have explored how human reasoning, problem-solving, and decision-making can be represented through computational models.',
-      'These experiences have broadened my understanding of how software can be designed, developed, secured, and enhanced through artificial intelligence.',
+      'These experiences have broadened my understanding of software engineering, system security, and the application of artificial intelligence to complex computational problems.',
     ],
     highlights: [],
     images: [
@@ -254,17 +254,17 @@ export const entries: Entry[] = [
     position: { desktop: { x: 66, y: 50 }, mobile: { x: 68, y: 49 } },
     title: 'Ripley’s Believe It or Not!',
     role: 'Junior Web Designer',
-    headline: 'Web design and development at a global scale',
+    headline: 'Web design and development on a global scale',
     summary:
       'I contributed to the development and maintenance of digital experiences supporting over 80 attractions worldwide.',
     skills: [
-      { label: 'Web design & development', icon: 'code' },
-      { label: 'Landing pages & HTML/CSS emails', icon: 'mail' },
-      { label: 'Content management systems', icon: 'database' },
-      { label: 'Responsive design', icon: 'devices' },
+      { label: 'Web Design & Development', icon: 'code' },
+      { label: 'Landing Pages & HTML/CSS Emails', icon: 'mail' },
+      { label: 'Content Management Systems', icon: 'database' },
+      { label: 'Responsive Design', icon: 'devices' },
     ],
     body: [
-      'As a Junior Web Designer at Ripley’s Believe It or Not!, I designed, managed, and maintained web pages using Directus, a headless content management system (CMS), supporting a website spanning over 80 attractions worldwide.',
+      'As a Junior Web Designer at Ripley’s Believe It or Not!, I designed, managed, and maintained web pages using Directus, a headless content management system (CMS).',
       'I contributed to promotional campaigns such as Shark Week and Canada Day, creating custom landing pages and HTML/CSS emails while supporting SMS campaigns. I also collaborated with different departments to implement website enhancements, optimize responsive layouts, and improve the overall user experience.',
       'Beyond my web-related responsibilities, I also collaborated with the marketing team and appeared in several of their promotional videos.',
     ],
@@ -279,12 +279,12 @@ export const entries: Entry[] = [
       {
         src: 'images/ripleys/shark-week.webp',
         alt: 'Shark Week landing page for Ripley’s Aquarium of Myrtle Beach, with sharks swimming over a reef in the header.',
-        caption: 'A Shark Week landing page I developed for Ripley’s Aquarium of Myrtle Beach, in partnership with the Discovery Channel.',
+        caption: 'A Shark Week landing page I created for Ripley’s Aquarium of Myrtle Beach, in partnership with the Discovery Channel.',
       },
       {
         src: 'images/ripleys/canada-day.webp',
         alt: 'Canada Day promotion page for Ripley’s Aquarium of Canada, with a red maple leaf header.',
-        caption: 'A Canada Day landing page I developed for Ripley’s Aquarium of Canada.',
+        caption: 'A Canada Day landing page I created for Ripley’s Aquarium of Canada.',
       },
     ],
     embed: {
@@ -301,16 +301,16 @@ export const entries: Entry[] = [
     title: 'University of Central Florida',
     shortTitle: 'UCF',
     role: 'Bachelor of Arts in Digital Media',
-    detail: 'Web Development Focus · Minor in Film',
+    detail: 'Web and Interactive Media · Minor in Film',
     headline: 'Building the foundation of my career',
     summary:
-      'My time at the University of Central Florida laid the foundation for my career in software development, combining technical skills with a strong understanding of design and user experience.',
+      'At the University of Central Florida, I developed my technical skills in software development while building a strong understanding of design and user experience.',
     skills: [
-      { label: 'Full-stack web development', icon: 'code' },
-      { label: 'Relational & non-relational databases', icon: 'database' },
-      { label: 'Mobile application development', icon: 'phone' },
-      { label: 'Responsive web design', icon: 'devices' },
-      { label: 'UI/UX design & prototyping', icon: 'layout' },
+      { label: 'Full-Stack Web Development', icon: 'code' },
+      { label: 'Relational & Non-Relational Databases', icon: 'database' },
+      { label: 'Mobile Application Development', icon: 'phone' },
+      { label: 'Responsive Web Design', icon: 'devices' },
+      { label: 'UI/UX Design & Prototyping', icon: 'layout' },
     ],
     body: [
       'Throughout my undergraduate studies, I gained experience with technologies such as HTML, CSS, JavaScript, React, React Native, Node.js, and database management systems. I learned how to build responsive websites, develop full-stack applications, and design intuitive digital experiences.',
@@ -344,12 +344,12 @@ export const entries: Entry[] = [
     role: 'Freelance Web Design & Digital Services',
     headline: 'Where it all started',
     summary:
-      'My interest in web design began with helping small businesses establish their digital presence.',
+      'I began applying my web design skills to real-world projects by helping small businesses bring their ideas to life online.',
     skills: [
-      { label: 'Web design & development', icon: 'code' },
-      { label: 'Digital marketing', icon: 'megaphone' },
+      { label: 'Web Design & Development', icon: 'code' },
+      { label: 'Digital Marketing', icon: 'megaphone' },
       { label: 'Branding', icon: 'pen' },
-      { label: 'Small business solutions', icon: 'store' },
+      { label: 'Small Business Solutions', icon: 'store' },
     ],
     body: [
       'Through my freelance brand, My Design USA, I worked with small businesses and independent professionals across various industries, including mechanics, car dealerships, healthcare providers, and financial advisors. I helped them establish and strengthen their online presence through website development, digital marketing, and branding.',
@@ -371,7 +371,7 @@ export const entries: Entry[] = [
       {
         src: 'images/early-work/pinnacle-legacy-advisors.webp',
         alt: 'Pinnacle Legacy Advisors page titled “What is NIL?”, with an explanation of name, image and likeness next to a photo of a football player catching a pass.',
-        caption: 'A website designed for a financial advisory firm serving college football players, with a focus on NIL opportunities and financial education.',
+        caption: 'A website designed for a financial advisory firm serving college football players, with a focus on Name, Image, and Likeness (NIL) opportunities and financial education.',
       },
     ],
   },
