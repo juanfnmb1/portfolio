@@ -267,8 +267,8 @@ export const entries: Entry[] = [
     ],
     body: [
       'As a Junior Web Designer at Ripley’s Believe It or Not!, I designed, managed, and maintained web pages using Directus, a headless content management system (CMS).',
-      'I contributed to promotional campaigns such as Shark Week and Canada Day, creating custom landing pages and HTML/CSS emails while supporting SMS campaigns. I also collaborated with different departments to implement website enhancements, optimize responsive layouts, and improve the overall user experience.',
-      'Beyond my web-related responsibilities, I also collaborated with the marketing team and appeared in several of their promotional videos.',
+      'I contributed to promotional campaigns such as Shark Week and Canada Day, creating custom landing pages and HTML/CSS emails while supporting SMS campaigns. I also created landing pages for internal company events and forms to collect feedback. I collaborated with different departments to implement website enhancements, optimize responsive layouts, and improve the overall user experience.',
+      'Beyond my web-related responsibilities, I worked with the marketing team and appeared in several of their promotional videos.',
     ],
     highlights: [],
     images: [
