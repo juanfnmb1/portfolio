@@ -218,7 +218,7 @@ export const entries: Entry[] = [
       { label: 'Cognitive Science & Theory', icon: 'spark' },
     ],
     body: [
-      'Throughout my master’s program, I have worked on projects ranging from the architecture and development of full-stack software systems to the creation of intelligent agents capable of solving complex visual reasoning puzzles.',
+      'Throughout my master’s program, I have worked on projects ranging from the architecture and development of full-stack software systems to the creation of an intelligent agent capable of solving complex visual reasoning puzzles.',
       'My coursework has also introduced me to software applications in healthcare, cybersecurity policies, social engineering, and cognitive science, where I have explored how human reasoning, problem-solving, and decision-making can be represented through computational models.',
       'These experiences have broadened my understanding of software engineering, system security, and the application of artificial intelligence to complex computational problems.',
     ],
