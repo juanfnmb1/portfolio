@@ -353,7 +353,7 @@ export const entries: Entry[] = [
       { label: 'Web Design & Development', icon: 'code' },
       { label: 'Digital Marketing', icon: 'megaphone' },
       { label: 'Branding', icon: 'pen' },
-      { label: 'Small Business Solutions', icon: 'store' },
+      { label: 'Business Solutions', icon: 'store' },
     ],
     body: [
       'Through my freelance brand, My Design USA, I worked with small businesses and independent professionals across various industries, including mechanics, car dealerships, healthcare providers, and financial advisors. I helped them establish and strengthen their online presence through website development, digital marketing, and branding.',
