@@ -186,6 +186,13 @@ export const entries: Entry[] = [
     ],
     images: [
       {
+        src: 'videos/voice-agent-demo-poster.webp',
+        video: 'videos/voice-agent-demo.mp4',
+        alt: 'Video of a test call: an AI voice agent calls a lead, played by me, with the live transcript shown on screen.',
+        title: 'AI Voice Agent Demo',
+        caption: 'A demo of one of Speculo’s AI voice agents, with me playing the lead on a test call. Speculo is an AI lead engagement platform for real estate agents, acquired by LPT Aperture Holdings, and I’ve worked with its development team on multiple projects across the entire software development lifecycle.',
+      },
+      {
         src: 'images/lpt/fallcon-website.webp',
         alt: 'FallCon Legacy promotional website by LPT Realty, with the headline "Your definition of success gets written here," a Purchase Tickets button and the event dates in Lakeland, Florida.',
         caption: 'A FallCon promotional website I helped build to support ticket sales and attract sponsors, working on both its frontend and backend components.',
@@ -194,13 +201,6 @@ export const entries: Entry[] = [
         src: 'images/lpt/fallcon-event.webp',
         alt: 'Juan wearing a staff badge, standing next to a large lit-up "lpt realty — Brokerage for Life" sign at the FallCon Legacy conference.',
         caption: 'At FallCon in Lakeland, Florida, supporting the internal FallCon dashboard our team developed to help run operations at the event.',
-      },
-      {
-        src: 'videos/voice-agent-demo-poster.webp',
-        video: 'videos/voice-agent-demo.mp4',
-        alt: 'Video of a test call: an AI voice agent calls a lead, played by me, with the live transcript shown on screen.',
-        title: 'AI Voice Agent Demo',
-        caption: 'A demo of one of Speculo’s AI voice agents, with me playing the lead on a test call. Speculo is an AI lead engagement platform for real estate agents, acquired by LPT Aperture Holdings, and I’ve worked with its development team on multiple projects across the entire software development lifecycle.',
       },
     ],
   },
