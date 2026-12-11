@@ -329,7 +329,7 @@ export const entries: Entry[] = [
       {
         src: 'images/ucf/thriftly-home.webp',
         alt: 'Thriftly home page with tiles for Upcycled, Thrift Collection, On Sale and New Additions, and a "Why shop with us?" section.',
-        caption: 'A full-stack e-commerce platform for thrifted and upcycled clothing. As Lead Full-Stack Developer, I contributed to both frontend and backend development using HTML, CSS, JavaScript, Bootstrap, Node.js, Express.js, and MySQL. The project started as a high-fidelity Figma prototype and evolved into a functional live website for our final demonstration.',
+        caption: 'Thriftly, a full-stack e-commerce platform for thrifted and upcycled clothing. As Lead Full-Stack Developer, I contributed to both frontend and backend development using HTML, CSS, JavaScript, Bootstrap, Node.js, Express.js, and MySQL. The project started as a high-fidelity Figma prototype and evolved into a functional live website for our final demonstration.',
       },
       {
         src: 'images/ucf/thriftly-products.webp',
