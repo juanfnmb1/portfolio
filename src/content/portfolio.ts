@@ -188,9 +188,9 @@ export const entries: Entry[] = [
       {
         src: 'videos/voice-agent-demo-poster.webp',
         video: 'videos/voice-agent-demo.mp4',
-        alt: 'Video of a test call: an AI voice agent calls a lead, played by me, with the live transcript shown on screen.',
+        alt: 'Video of a simulated call: an AI voice agent talks with me, acting as a prospective real estate client, with the live transcript shown on screen.',
         title: 'AI Voice Agent Demo',
-        caption: 'A demo of one of Speculo’s AI voice agents, with me playing the lead on a test call. Speculo is an AI lead engagement platform for real estate agents, acquired by LPT Aperture Holdings, and I’ve worked with its development team on multiple projects across the entire software development lifecycle.',
+        caption: 'A demonstration of one of Speculo’s AI voice agents that I’ve helped maintain, test, and improve, with me acting as a prospective real estate client during a simulated call.',
       },
       {
         src: 'images/lpt/fallcon-website.webp',
