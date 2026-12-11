@@ -362,7 +362,7 @@ export const entries: Entry[] = [
     role: 'Freelance Web Design & Digital Services',
     headline: 'Where it all started',
     summary:
-      'I began applying my technical skills to real-world projects, helping small businesses establish and strengthen their online presence.',
+      'I began applying my technical and creative skills to real-world projects, helping small businesses bring their ideas to life online.',
     skills: [
       { label: 'Web Design & Development', icon: 'code' },
       { label: 'Digital Marketing', icon: 'megaphone' },
