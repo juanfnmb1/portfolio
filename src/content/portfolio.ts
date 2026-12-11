@@ -303,10 +303,10 @@ export const entries: Entry[] = [
     title: 'University of Central Florida',
     shortTitle: 'UCF',
     role: 'Bachelor of Arts in Digital Media',
-    detail: 'Web and Interactive Media · Minor in Film',
+    detail: 'Web Development Focus · Minor in Film',
     headline: 'Building the foundation of my career',
     summary:
-      'At the University of Central Florida, I developed my technical skills in software development while building a strong understanding of design and user experience.',
+      'At UCF, I developed my technical skills in software development while building a strong understanding of design and user experience.',
     skills: [
       { label: 'Full-Stack Web Development', icon: 'code' },
       { label: 'Relational & Non-Relational Databases', icon: 'database' },
