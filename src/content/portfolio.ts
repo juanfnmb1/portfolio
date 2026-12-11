@@ -187,11 +187,6 @@ export const entries: Entry[] = [
         caption: 'Speculo, an AI lead engagement platform for real estate agents. As part of its acquisition by LPT Aperture Holdings, I got to work with the Speculo development team on multiple projects across the entire software development cycle.',
         href: 'https://www.speculo.ai/',
       },
-      {
-        src: 'images/lpt/deloitte-fast-500.webp',
-        alt: 'LPT Aperture Holdings graphic announcing Deloitte Technology Fast 500 recognition: back-to-back top 10, number 2 overall in 2025 and number 6 overall in 2026.',
-        caption: 'LPT Aperture Holdings ranked #6 on Deloitte’s 2026 Technology Fast 500™, back-to-back in the top 10. I was proud to do my part as a member of the software development team.',
-      },
     ],
   },
   {
