@@ -172,16 +172,25 @@ export const entries: Entry[] = [
     ],
     images: [
       {
-        // PLACEHOLDER — conceptual art, not a real LPT screen.
-        src: 'images/lpt/concept-web-app.svg',
-        alt: 'Conceptual illustration of a generic web application layout with a sidebar, cards and a chart. Not an actual LPT Realty product.',
-        caption: 'Conceptual illustration — not an actual LPT Realty product screen.',
+        src: 'images/lpt/fallcon-website.webp',
+        alt: 'FallCon Legacy promotional website by LPT Realty, with the headline "Your definition of success gets written here," a Purchase Tickets button and the event dates in Lakeland, Florida.',
+        caption: 'The FallCon promotional website I helped build to attract clients and sponsors, working on both the frontend and backend.',
       },
       {
-        // PLACEHOLDER — conceptual art, not a real LPT system.
-        src: 'images/lpt/concept-api-flow.svg',
-        alt: 'Conceptual illustration of a web app connected to a database and two outside services through APIs. Not an actual LPT Realty system.',
-        caption: 'Conceptual illustration — how a web app, its database and outside APIs fit together.',
+        src: 'images/lpt/fallcon-event.webp',
+        alt: 'Juan wearing a staff badge, standing next to a large lit-up "lpt realty — Brokerage for Life" sign at the FallCon Legacy conference.',
+        caption: 'At FallCon in Lakeland, Florida, supporting the FallCon dashboard our team developed.',
+      },
+      {
+        src: 'images/lpt/speculo.webp',
+        alt: 'Speculo website home page reading "Meet the smartest AI in real estate," with a phone showing the AI assistant and lead response stats around it.',
+        caption: 'Speculo, an AI lead engagement platform for real estate agents. As part of its acquisition by LPT Aperture Holdings, I got to work with the Speculo team.',
+        href: 'https://www.speculo.ai/',
+      },
+      {
+        src: 'images/lpt/deloitte-fast-500.webp',
+        alt: 'LPT Aperture Holdings graphic announcing Deloitte Technology Fast 500 recognition: back-to-back top 10, number 2 overall in 2025 and number 6 overall in 2026.',
+        caption: 'LPT Aperture Holdings ranked #6 on Deloitte’s 2026 Technology Fast 500™, back-to-back in the top 10, and I’m proud to be part of its software development team.',
       },
     ],
   },
