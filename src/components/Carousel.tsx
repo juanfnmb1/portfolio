@@ -52,6 +52,11 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
   // The same index, readable inside the resize watcher below without
   // restarting it every time the slide changes.
   const indexRef = useRef(0)
+  // While the phone is rotating, the strip jumps around as it resizes, and
+  // reading "which image is showing" then gives the wrong answer (it landed
+  // you on image 2 instead of 3). Until this time, the current image is
+  // left alone.
+  const resizingUntilRef = useRef(0)
   const reducedMotion = usePrefersReducedMotion()
   const multiple = images.length > 1
 
@@ -64,6 +69,7 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
     let settleTimer = 0
     const settle = () => {
       window.clearTimeout(settleTimer)
+      if (Date.now() < resizingUntilRef.current) return
       setIndex(nearestSlide(track, images.length))
     }
     // Browsers with a "scroll finished" event tell us directly; for the
@@ -104,6 +110,8 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
     const observer = new ResizeObserver(() => {
       if (track.clientWidth === lastWidth) return
       lastWidth = track.clientWidth
+      // Hold the current image steady until the rotation has settled.
+      resizingUntilRef.current = Date.now() + 700
       realign()
       // Phones finish laying out a rotation over a few frames, so line it
       // up again once things have settled.
