@@ -239,8 +239,8 @@ export const entries: Entry[] = [
       {
         src: 'images/georgia-tech/arc-agi.webp',
         alt: 'Two ARC-AGI example puzzles: an L shape rotated 90 degrees clockwise, and a blue and yellow square pattern with its colors swapped.',
-        title: 'ARC-AGI Puzzle-Solving Agent',
-        caption: 'Examples of ARC-AGI-style puzzles that my Python-based AI agent was capable of solving. The agent used transformation functions to identify patterns in training examples and apply the appropriate logic to solve unseen puzzles.',
+        title: 'ARC-AGI Puzzle-Solving AI Agent',
+        caption: 'Examples of ARC-AGI-style puzzles solved by my Python-based AI agent. The agent analyzed training examples to identify the appropriate transformation function and applied it to unseen input grids to generate the correct output grids.',
       },
       {
         src: 'images/georgia-tech/phishing-sim.webp',
