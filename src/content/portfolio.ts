@@ -329,11 +329,13 @@ export const entries: Entry[] = [
       {
         src: 'images/ucf/thriftly-home.webp',
         alt: 'Thriftly home page with tiles for Upcycled, Thrift Collection, On Sale and New Additions, and a "Why shop with us?" section.',
+        title: 'Thriftly Homepage',
         caption: 'Thriftly, a full-stack e-commerce platform for thrifted and upcycled clothing. As Lead Full-Stack Developer, I contributed to both frontend and backend development using HTML, CSS, JavaScript, Bootstrap, Node.js, Express.js, and MySQL. The project spanned two semesters, progressing from initial concept and high-fidelity Figma prototyping in the first semester to the development of a fully functional website in the second semester.',
       },
       {
         src: 'images/ucf/thriftly-products.webp',
         alt: 'Thriftly women’s thrift page with a Sort by Price button and a grid of clothing items with names and prices.',
+        title: 'Thriftly Product Inventory',
         caption: 'The product inventory page featured dynamically loaded products from a MySQL database, clothing categories, price filters, and shopping cart functionality.',
       },
     ],
