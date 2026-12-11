@@ -324,7 +324,7 @@ export const entries: Entry[] = [
       {
         src: 'images/ucf/graduation.webp',
         alt: 'Juan in a cap and gown with a gold Summa Cum Laude cord and UCF stole, holding his diploma in front of a UCF Alumni backdrop.',
-        caption: 'Graduating Summa Cum Laude from the University of Central Florida in May 2025 with a 3.98 GPA.',
+        caption: 'Graduation day at UCF, May 2025.',
       },
       {
         src: 'images/ucf/thriftly-home.webp',
