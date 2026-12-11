@@ -209,11 +209,11 @@ export const entries: Entry[] = [
     summary:
       'My graduate studies at Georgia Tech have allowed me to explore different areas of computer science beyond my day-to-day professional experience.',
     skills: [
-      { label: 'Software architecture & engineering', icon: 'layers' },
-      { label: 'Artificial intelligence', icon: 'brain' },
+      { label: 'Artificial Intelligence', icon: 'brain' },
+      { label: 'Software Engineering & Architecture', icon: 'layers' },
+      { label: 'Computational Reasoning & Problem-Solving', icon: 'puzzle' },
       { label: 'Cybersecurity', icon: 'shield' },
-      { label: 'Health informatics', icon: 'pulse' },
-      { label: 'Cognitive science', icon: 'spark' },
+      { label: 'Applied Computer Science', icon: 'code' },
     ],
     body: [
       'Throughout my master’s program, I have worked on projects ranging from the architecture and development of full-stack software systems to the creation of intelligent agents capable of solving complex visual reasoning puzzles.',
