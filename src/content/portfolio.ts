@@ -131,7 +131,7 @@ export const links = {
 
 // ---------- The five stars ----------
 // The order here is the order of the constellation line:
-// LPT → Georgia Tech → Ripley's → UCF → Origin.
+// LPT → Georgia Tech → Ripley's → UCF → Early Work.
 // The first entry is the one selected when the page opens.
 
 export const entries: Entry[] = [

@@ -1,7 +1,7 @@
 # Juan Fernandez — Portfolio
 
 A one-page portfolio: an animated night sky with a five-star constellation
-(LPT → Georgia Tech → Ripley's → UCF → Origin). Click a star to read about it.
+(LPT → Georgia Tech → Ripley's → UCF → Early Work). Click a star to read about it.
 Built with Vite, React and TypeScript. It's fully static, with no backend.
 
 ## Preview it locally
