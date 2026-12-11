@@ -43,6 +43,11 @@ body {
    and flash a scrollbar during the intro. */
 html {
   overflow-x: clip;
+  /* Phones (iPhone Safari especially) blow text up when you turn the phone
+     sideways, and sometimes leave it huge after turning back. This keeps
+     text at the size we set. Pinch-to-zoom still works. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* Turned on while the phone "Read more" view is open, so the page
