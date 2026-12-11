@@ -259,8 +259,8 @@ export const entries: Entry[] = [
     ],
     embed: {
       src: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7407217633978241025?collapsed=1',
-      title: 'LinkedIn post: a Ripley’s marketing video I appeared in',
-      caption: 'A Ripley’s marketing video I was part of, on LinkedIn.',
+      title: 'LinkedIn post: my edit of Ripley’s marketing videos I appeared in',
+      caption: 'An edit I made of several Ripley’s marketing videos I was in, shared on LinkedIn.',
       height: 875,
     },
   },
