@@ -134,10 +134,8 @@ export const links = {
   },
   resume: {
     label: 'Résumé',
-    // Empty for now, so the Résumé button is hidden everywhere.
-    // When it's ready, paste the Google Drive share link here, e.g.
-    // href: 'https://drive.google.com/file/d/.../view',
-    href: '',
+    // Google Drive share link (anyone with the link can view).
+    href: 'https://drive.google.com/file/d/117UduGEFA7d8ZHV9NA9WhH-rLdValf7F/view?usp=sharing',
     placeholder: false,
   },
   // GitHub is intentionally NOT shown in the public header.

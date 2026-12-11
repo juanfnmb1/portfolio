@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Source for public/og-image.jpg: the 1200x630 picture shown when the site's
+  link is pasted into LinkedIn, iMessage, Slack, etc.
+  To change it: edit this file, then from the portfolio folder run
+    chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=og.png tools/og-image.html
+  and save og.png as public/og-image.jpg.
+-->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Serif'; src: url('../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 900; }
+@font-face { font-family: 'Sans'; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+html,body { margin:0; width:1200px; height:630px; overflow:hidden; }
+body {
+  position: relative;
+  background:
+    radial-gradient(55% 40% at 18% 100%, rgba(120, 80, 190, 0.3), transparent 70%),
+    radial-gradient(45% 34% at 82% 96%, rgba(60, 130, 200, 0.2), transparent 70%),
+    radial-gradient(120% 70% at 72% 0%, #101a40 0%, transparent 60%),
+    linear-gradient(180deg, #03050f 0%, #070c26 45%, #0d1233 80%, #141338 100%);
+  color: #f3f1ea;
+}
+canvas { position:absolute; inset:0; }
+.vignette { position:absolute; inset:0; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(2,3,10,0.55) 100%); }
+.text { position:absolute; left:80px; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; width:560px; }
+h1 { font-family:'Serif'; font-weight:500; font-size:92px; line-height:1.02; margin:0; letter-spacing:-0.5px; }
+.title { font-family:'Sans'; font-weight:500; font-size:22px; letter-spacing:7px; color: rgba(225,228,245,0.8); margin-top:26px; }
+.rule { width:72px; height:2px; background:#f2b45a; margin:34px 0 28px; border-radius:2px; }
+.meta { font-family:'Sans'; font-size:24px; line-height:1.55; color: rgba(243,241,234,0.88); }
+.meta b { font-weight:600; color:#f3f1ea; }
+.url { position:absolute; left:80px; bottom:44px; font-family:'Sans'; font-size:18px; letter-spacing:1px; color: rgba(225,228,245,0.55); }
+.lbl { position:absolute; font-family:'Serif'; font-size:23px; color: rgba(243,241,234,0.92); white-space:nowrap; transform: translateY(-50%); }
+.lbl.gold { color:#ffcf80; }
+</style></head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<div class="vignette"></div>
+<div class="text">
+  <h1>Juan<br>Fernandez</h1>
+  <div class="title">FULL-STACK DEVELOPER</div>
+  <div class="rule"></div>
+  <div class="meta"><b>LPT Realty</b> · Agentic AI &amp; full-stack apps<br><b>Georgia Tech</b> · M.S. in Computer Science (AI)</div>
+</div>
+<div class="url">juanfnmb1.github.io/portfolio</div>
+<div id="labels"></div>
+<script>
+const c=document.getElementById('c'), x=c.getContext('2d');
+// deterministic random so every render looks the same
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return (seed-1)/2147483646;};
+const COLORS=['#ffffff','#ffffff','#e4eaff','#c9d6ff','#b9ccff','#fff1d6','#ffe0b8'];
+// faint milky-way band
+const band=x.createLinearGradient(1200,0,500,630);
+band.addColorStop(0,'rgba(170,160,220,0)'); band.addColorStop(0.45,'rgba(170,160,220,0.10)'); band.addColorStop(0.6,'rgba(200,180,230,0.13)'); band.addColorStop(1,'rgba(170,160,220,0)');
+x.fillStyle=band; x.fillRect(0,0,1200,630);
+for(let i=0;i<520;i++){ const px=rnd()*1200, py=rnd()*630, r=rnd()<0.92? rnd()*0.9+0.3 : rnd()*1.4+0.9; if((px>66&&px<630&&py>110&&py<512)||(px>66&&px<380&&py>555&&py<600)) continue; x.globalAlpha=0.25+rnd()*0.65; x.fillStyle=COLORS[Math.floor(rnd()*COLORS.length)]; x.beginPath(); x.arc(px,py,r,0,7); x.fill(); }
+x.globalAlpha=1;
+// constellation, same shape as the site (desktop positions, in %)
+const box={l:690,t:70,w:420,h:490};
+const stars=[['LPT',14,8,true],['Georgia Tech (M.S.)',44,29],['Ripley’s',66,50],['UCF (B.A.)',48,71],['Early Work',22,90]]
+  .map(([n,px,py,g])=>({n,g,X:box.l+px/100*box.w,Y:box.t+py/100*box.h}));
+x.strokeStyle='rgba(190,205,255,0.55)'; x.lineWidth=1.6; x.beginPath();
+stars.forEach((s,i)=>i?x.lineTo(s.X,s.Y):x.moveTo(s.X,s.Y)); x.stroke();
+function star(s){
+  const halo=x.createRadialGradient(s.X,s.Y,0,s.X,s.Y,s.g?46:26);
+  halo.addColorStop(0,s.g?'rgba(255,207,128,0.75)':'rgba(215,226,255,0.55)');
+  halo.addColorStop(0.3,s.g?'rgba(242,180,90,0.22)':'rgba(190,205,255,0.14)');
+  halo.addColorStop(1,'rgba(190,205,255,0)');
+  x.fillStyle=halo; x.beginPath(); x.arc(s.X,s.Y,s.g?46:26,0,7); x.fill();
+  // four-point sparkle
+  x.fillStyle=s.g?'#ffe3ad':'#ffffff';
+  const L=s.g?17:12, W=s.g?2.2:1.7;
+  x.beginPath(); x.moveTo(s.X-L,s.Y); x.quadraticCurveTo(s.X,s.Y-W,s.X+L,s.Y); x.quadraticCurveTo(s.X,s.Y+W,s.X-L,s.Y); x.fill();
+  x.beginPath(); x.moveTo(s.X,s.Y-L); x.quadraticCurveTo(s.X+W,s.Y,s.X,s.Y+L); x.quadraticCurveTo(s.X-W,s.Y,s.X,s.Y-L); x.fill();
+  x.beginPath(); x.arc(s.X,s.Y,s.g?4:3,0,7); x.fill();
+}
+stars.forEach(star);
+const L=document.getElementById('labels');
+stars.forEach(s=>{const d=document.createElement('div'); d.className='lbl'+(s.g?' gold':''); d.textContent=s.n; d.style.left=(s.X+22)+'px'; d.style.top=s.Y+'px'; L.appendChild(d);});
+</script>
+</body></html>
