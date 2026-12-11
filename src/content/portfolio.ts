@@ -30,6 +30,8 @@ export type IconName =
   | 'devices'
   | 'megaphone'
   | 'store'
+  | 'shield'
+  | 'pulse'
 
 export type Skill = { label: string; icon: IconName }
 
@@ -67,6 +69,8 @@ export type Entry = {
   position: { desktop: Point; mobile: Point }
   /** Big title at the top of the panel. */
   title: string
+  /** Optional: a shorter name for the small phone card (e.g. "Georgia Tech"). */
+  shortTitle?: string
   /** Small spaced-out line under the title. */
   role: string
   /** Optional extra line under the role (e.g. a specialization). */
@@ -193,21 +197,25 @@ export const entries: Entry[] = [
     id: 'georgia-tech',
     starLabel: ['Georgia', 'Tech (M.S.)'],
     position: { desktop: { x: 44, y: 29 }, mobile: { x: 44, y: 28 } },
-    title: 'Georgia Tech',
-    role: 'Master’s in Computer Science',
-    detail: 'Specialization in Artificial Intelligence',
+    title: 'Georgia Institute of Technology',
+    shortTitle: 'Georgia Tech',
+    role: 'Master of Science in Computer Science',
+    detail: 'Artificial Intelligence Specialization',
     current: true,
-    headline: 'Going deeper on artificial intelligence',
+    headline: 'Expanding my knowledge of computer science',
     summary:
-      'I’m pursuing a master’s in computer science at Georgia Tech, specializing in artificial intelligence.',
+      'My graduate studies at Georgia Tech have allowed me to explore different areas of computer science beyond my day-to-day professional experience.',
     skills: [
+      { label: 'Software architecture & engineering', icon: 'layers' },
       { label: 'Artificial intelligence', icon: 'brain' },
-      { label: 'Knowledge-based AI', icon: 'spark' },
-      { label: 'Puzzle-solving agents', icon: 'puzzle' },
+      { label: 'Cybersecurity', icon: 'shield' },
+      { label: 'Health informatics', icon: 'pulse' },
+      { label: 'Cognitive science', icon: 'spark' },
     ],
     body: [
-      'My coursework includes knowledge-based AI: how an agent can represent what it knows and use that knowledge to reason through problems it hasn’t seen before.',
-      'As a concrete example, I built an agent that solves ARC (Abstraction and Reasoning Corpus) puzzles. It studies a few example input and output grids, works out the rule that turns one into the other, and applies that rule to a new grid.',
+      'Throughout my master’s program, I have worked on projects ranging from the architecture and development of full-stack software systems to the creation of intelligent agents capable of solving complex visual reasoning puzzles.',
+      'My coursework has also introduced me to software applications in healthcare, cybersecurity policies, social engineering, and cognitive science, where I have explored how human reasoning, problem-solving, and decision-making can be represented through computational models.',
+      'These experiences have broadened my understanding of how software can be designed, developed, secured, and enhanced through artificial intelligence.',
     ],
     highlights: [],
     images: [

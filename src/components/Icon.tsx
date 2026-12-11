@@ -143,6 +143,19 @@ export function Icon({ name, size = 18 }: { name: Name; size?: number }) {
           <path d="M10 20v-5h4v5" />
         </svg>
       )
+    case 'shield': // a shield with a check = security
+      return (
+        <svg {...common}>
+          <path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z" />
+          <path d="M9 12l2.2 2.2L15.5 10" />
+        </svg>
+      )
+    case 'pulse': // a heartbeat line = healthcare
+      return (
+        <svg {...common}>
+          <path d="M3 12h4l2-5 3.5 10 2.5-6.5 1.5 1.5H21" />
+        </svg>
+      )
     case 'python': // two interlocking rounded halves, a nod to the Python logo
       return (
         <svg {...common}>

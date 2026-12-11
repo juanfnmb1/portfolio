@@ -29,7 +29,8 @@ export function EntryContent({ entry, variant, titleId }: Props) {
       {/* Title + role */}
       <div className="entry__top">
         <h2 id={titleId} className="entry__title">
-          {entry.title}
+          {/* The small phone card uses the short name when there is one, so a long name doesn't push the tags out of view. */}
+          {!full && entry.shortTitle ? entry.shortTitle : entry.title}
         </h2>
         {entry.current && <span className="entry__badge">Current</span>}
       </div>
