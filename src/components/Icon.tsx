@@ -2,7 +2,7 @@ import type { IconName } from '../content/portfolio'
 
 // Simple line icons drawn in SVG. Add a new one by adding a case below
 // and its name to IconName in src/content/portfolio.ts.
-type Name = IconName | 'mail' | 'linkedin' | 'file' | 'close' | 'chevron-left' | 'chevron-right' | 'chevron-down'
+type Name = IconName | 'linkedin' | 'file' | 'close' | 'chevron-left' | 'chevron-right' | 'chevron-down'
 
 export function Icon({ name, size = 18 }: { name: Name; size?: number }) {
   const common = {
@@ -117,6 +117,15 @@ export function Icon({ name, size = 18 }: { name: Name; size?: number }) {
           <circle cx="6" cy="17.5" r="2.5" />
           <circle cx="18" cy="17.5" r="2.5" />
           <path d="M10.8 8.2L7.2 15.3M13.2 8.2l3.6 7.1M8.5 17.5h7" />
+        </svg>
+      )
+    case 'devices': // a monitor and a phone = works on every screen size
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="4" width="14" height="10" rx="1.5" />
+          <path d="M7 18h5M9.5 14v4" />
+          <rect x="16" y="9" width="5.5" height="11" rx="1.2" />
+          <path d="M18.5 17.8h.5" />
         </svg>
       )
     case 'python': // two interlocking rounded halves, a nod to the Python logo

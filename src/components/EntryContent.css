@@ -368,3 +368,30 @@
     box-shadow: 0 0 16px rgba(140, 225, 255, 0.8);
   }
 }
+
+/* ---- Embedded post (e.g. a LinkedIn video) ---- */
+.entry__embed {
+  margin: 28px 0 0;
+  /* Lets the frame below size itself from this box's width. */
+  container-type: inline-size;
+}
+.entry__embed iframe {
+  display: block;
+  width: 100%;
+  max-width: 504px; /* LinkedIn's own embed width */
+  margin: 0 auto;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  /* LinkedIn's video shrinks with the width but the text around it doesn't,
+     so the post is about (its width + 371px) tall. Without this, narrow
+     phones get an empty white strip at the bottom. */
+  height: calc(min(100cqw, 504px) + 371px);
+}
+.entry__embed figcaption {
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}

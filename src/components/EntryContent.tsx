@@ -73,6 +73,20 @@ export function EntryContent({ entry, variant, titleId }: Props) {
           {/* key= resets the carousel to image 1 when you switch stars */}
           <Carousel key={entry.id} images={entry.images} label={entry.title} />
 
+          {/* An embedded post (LinkedIn etc.). Loads only when scrolled near. */}
+          {entry.embed && (
+            <figure className="entry__embed">
+              <iframe
+                src={entry.embed.src}
+                title={entry.embed.title}
+                height={entry.embed.height}
+                loading="lazy"
+                allowFullScreen
+              />
+              <figcaption>{entry.embed.caption}</figcaption>
+            </figure>
+          )}
+
           {entry.showContactLinks && <ContactLinks />}
         </>
       )}

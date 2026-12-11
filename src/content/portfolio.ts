@@ -26,6 +26,8 @@ export type IconName =
   | 'webhook'
   | 'python'
   | 'bot'
+  | 'mail'
+  | 'devices'
 
 export type Skill = { label: string; icon: IconName }
 
@@ -36,7 +38,20 @@ export type Skill = { label: string; icon: IconName }
  * - alt: describes the image for screen readers (what's in it)
  * - caption: the short line shown under the image
  */
-export type EntryImage = { src: string; alt: string; caption: string }
+export type EntryImage = {
+  src: string
+  alt: string
+  caption: string
+  /** Optional: clicking the image opens this web page in a new tab. */
+  href?: string
+}
+
+/**
+ * An embedded post (e.g. from LinkedIn), shown under the images.
+ * - src: the "src" from the embed code the site gives you
+ * - height: the height from that embed code, in pixels
+ */
+export type EntryEmbed = { src: string; title: string; caption: string; height: number }
 
 /** A point on the constellation, in percent of the drawing area (0–100). */
 type Point = { x: number; y: number }
@@ -68,6 +83,8 @@ export type Entry = {
   highlights: string[]
   /** Optional carousel images. Leave [] to hide the image area. */
   images: EntryImage[]
+  /** Optional embedded post shown under the images. */
+  embed?: EntryEmbed
   /** Optional: shows Email / LinkedIn buttons inside this entry. */
   showContactLinks?: boolean
 }
@@ -208,27 +225,44 @@ export const entries: Entry[] = [
     position: { desktop: { x: 66, y: 50 }, mobile: { x: 68, y: 49 } },
     title: 'Ripley’s Believe It or Not!',
     role: 'Junior Web Designer',
-    headline: 'Designing for the web',
-    summary: 'I designed web pages and visuals as a junior web designer.',
+    headline: 'Web design and development at a global scale',
+    summary:
+      'I contributed to the development and maintenance of digital experiences supporting over 80 attractions worldwide.',
     skills: [
-      { label: 'Web design', icon: 'pen' },
-      { label: 'Page layout', icon: 'layout' },
+      { label: 'Web design & development', icon: 'code' },
+      { label: 'Landing pages & HTML/CSS emails', icon: 'mail' },
+      { label: 'Content management systems', icon: 'database' },
+      { label: 'Responsive design', icon: 'devices' },
     ],
-    // TODO (you): add specifics here — what you designed, tools you used,
-    // anything you're proud of. One or two short paragraphs is plenty.
     body: [
-      'As a junior web designer at Ripley’s Believe It or Not!, I focused on designing for the web: laying out pages and creating visuals for the screen.',
+      'As a Junior Web Designer at Ripley’s Believe It or Not!, I developed and maintained web pages using Directus, a headless content management system. I contributed to promotional campaigns such as Shark Week and Canada Day, developing custom landing pages and HTML/CSS emails while supporting SMS campaigns. I also collaborated with different departments to deliver website enhancements and improve the overall user experience.',
+      'Beyond the web, I also worked with the marketing team, who included me in their marketing videos.',
     ],
-    // TODO (you): optional bullets, e.g. "Designed landing pages for …"
     highlights: [],
     images: [
       {
-        // PLACEHOLDER — one image shows without carousel arrows.
-        src: 'images/ripleys/web-design-placeholder.svg',
-        alt: 'Placeholder graphic of a web page wireframe.',
-        caption: 'Placeholder — replace with a screenshot of your web design work.',
+        src: 'images/ripleys/ripleys-locations.webp',
+        alt: 'The Ripley’s website’s Explore our Locations page, with attraction cards on the left and a map of locations across North America on the right.',
+        caption: 'The Ripley’s website, supporting over 80 attractions worldwide.',
+        href: 'https://www.ripleys.com/',
+      },
+      {
+        src: 'images/ripleys/shark-week.webp',
+        alt: 'Shark Week landing page for Ripley’s Aquarium of Myrtle Beach, with sharks swimming over a reef in the header.',
+        caption: 'Shark Week landing page I built for Ripley’s Aquarium of Myrtle Beach, a partnership with the Discovery Channel.',
+      },
+      {
+        src: 'images/ripleys/canada-day.webp',
+        alt: 'Canada Day promotion page for Ripley’s Aquarium of Canada, with a red maple leaf header.',
+        caption: 'Canada Day promotion page for Ripley’s Aquarium of Canada.',
       },
     ],
+    embed: {
+      src: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7407217633978241025?collapsed=1',
+      title: 'LinkedIn post: a Ripley’s marketing video I appeared in',
+      caption: 'A Ripley’s marketing video I was part of, on LinkedIn.',
+      height: 875,
+    },
   },
   {
     id: 'ucf',

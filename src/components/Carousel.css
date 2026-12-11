@@ -39,8 +39,40 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* "contain" shows the whole picture (screenshots come in all shapes);
+     any leftover space shows the dark frame behind it. */
+  object-fit: contain;
   user-select: none;
+}
+
+/* A clickable image (one with a link) */
+.carousel__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.carousel__visit {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(8, 12, 30, 0.78);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.carousel__link:hover .carousel__visit,
+.carousel__link:focus-visible .carousel__visit {
+  background: rgba(30, 38, 80, 0.95);
+  border-color: var(--gold);
+}
+.carousel__link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
 }
 
 /* Round Previous / Next buttons over the image edges. */

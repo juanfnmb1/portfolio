@@ -94,7 +94,15 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
               aria-label={multiple ? `${i + 1} of ${images.length}` : undefined}
               aria-hidden={multiple && i !== index ? true : undefined}
             >
-              <img src={asset(img.src)} alt={img.alt} loading="lazy" draggable={false} />
+              {img.href ? (
+                // Linked image: opens the site in a new tab, with a small hint badge.
+                <a className="carousel__link" href={img.href} target="_blank" rel="noreferrer" aria-label={`${img.alt} (opens the site in a new tab)`}>
+                  <img src={asset(img.src)} alt="" loading="lazy" draggable={false} />
+                  <span className="carousel__visit" aria-hidden="true">Visit site ↗</span>
+                </a>
+              ) : (
+                <img src={asset(img.src)} alt={img.alt} loading="lazy" draggable={false} />
+              )}
             </figure>
           ))}
         </div>
