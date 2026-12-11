@@ -131,6 +131,13 @@
   min-height: calc(1.45em * 2);
   animation: caption-in 0.35s ease-out both;
 }
+/* The bold project name above a caption (only some images have one). */
+.carousel__caption-title {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--text);
+}
 @keyframes caption-in {
   from {
     opacity: 0;

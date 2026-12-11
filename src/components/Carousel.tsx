@@ -155,6 +155,8 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
         {/* key = the image, so a new caption softly fades in instead of
             the text snapping in place. */}
         <p key={current.src} className="carousel__caption" aria-live={multiple ? 'polite' : undefined}>
+          {/* Optional bold title on its own line, then the caption. */}
+          {current.title && <strong className="carousel__caption-title">{current.title}</strong>}
           {current.caption}
         </p>
         {multiple && (

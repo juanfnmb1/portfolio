@@ -46,6 +46,8 @@ export type EntryImage = {
   src: string
   alt: string
   caption: string
+  /** Optional: a short bold title shown above the caption. */
+  title?: string
   /** Optional: clicking the image opens this web page in a new tab. */
   href?: string
 }
@@ -220,16 +222,28 @@ export const entries: Entry[] = [
     highlights: [],
     images: [
       {
-        // PLACEHOLDER — a made-up example puzzle, swap for your own visuals.
-        src: 'images/georgia-tech/arc-examples.svg',
-        alt: 'Illustration of an ARC-style puzzle: two example pairs of small colored grids, each input grid next to its transformed output grid.',
-        caption: 'Placeholder illustration — an ARC-style puzzle gives a few example input → output grids.',
+        src: 'images/georgia-tech/power-grid.webp',
+        alt: 'Grid Simulator app showing the Billing Cycle page: revenue, power rate, customer and consumption totals, and a customer billing table.',
+        title: 'Power Grid Management System',
+        caption: 'A full-stack application built with Java, Spring Boot, React, and MongoDB to simulate and manage power grid operations. The project included software architecture planning and Unified Modeling Language (UML) diagrams.',
       },
       {
-        // PLACEHOLDER
-        src: 'images/georgia-tech/arc-solve.svg',
-        alt: 'Illustration of an agent applying a learned rule to a new test grid to produce its answer.',
-        caption: 'Placeholder illustration — the agent applies the rule it found to a new grid.',
+        src: 'images/georgia-tech/med-inventory.webp',
+        alt: 'Med Inventory app dashboard with live metrics for total stock, items to reorder soon, items with no stock, and expired or expiring medications.',
+        title: 'Medical Inventory Management System',
+        caption: 'A React-based application featuring medication inventory management, RxNorm medication codes, expiration tracking, accessibility features, and a rule-based AI chatbot.',
+      },
+      {
+        src: 'images/georgia-tech/arc-agi.webp',
+        alt: 'Two ARC-AGI example puzzles: an L shape rotated 90 degrees clockwise, and a blue and yellow square pattern with its colors swapped.',
+        title: 'ARC-AGI Puzzle-Solving Agent',
+        caption: 'Examples of ARC-AGI-style puzzles that my Python-based AI agent was capable of solving. The agent used transformation functions to identify patterns in training examples and apply the appropriate logic to solve unseen puzzles.',
+      },
+      {
+        src: 'images/georgia-tech/phishing-sim.webp',
+        alt: 'Mock job posting page for a Principal Platform Engineer role, made for a classroom phishing simulation.',
+        title: 'Cybersecurity & Social Engineering Simulation',
+        caption: 'A mock landing page created as part of a controlled academic phishing simulation, designed to imitate a legitimate job opportunity and demonstrate how malicious actors use social engineering to deceive users. The simulation was conducted solely for educational purposes.',
       },
     ],
   },
