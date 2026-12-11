@@ -3,8 +3,10 @@
   Source for public/og-image.jpg: the 1200x630 picture shown when the site's
   link is pasted into LinkedIn, iMessage, Slack, etc.
   To change it: edit this file, then from the portfolio folder run
-    chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=og.png tools/og-image.html
-  and save og.png as public/og-image.jpg.
+    chrome --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1200,630 --screenshot=og.png tools/og-image.html
+  (2x = 2400x1260, sharp on phones and Retina screens) and save og.png as
+  public/og-image-v2.jpg. Bump the number in the name, and in index.html,
+  each time it changes, so LinkedIn and iMessage fetch the new one.
 -->
 <html><head><meta charset="utf-8">
 <style>
@@ -45,6 +47,10 @@ h1 { font-family:'Serif'; font-weight:500; font-size:92px; line-height:1.02; mar
 <div id="labels"></div>
 <script>
 const c=document.getElementById('c'), x=c.getContext('2d');
+// Draw at the screen's pixel density, so a 2x render is sharp, not stretched.
+const dpr=window.devicePixelRatio||1;
+c.width=1200*dpr; c.height=630*dpr; c.style.width='1200px'; c.style.height='630px';
+x.scale(dpr,dpr);
 // deterministic random so every render looks the same
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return (seed-1)/2147483646;};
 const COLORS=['#ffffff','#ffffff','#e4eaff','#c9d6ff','#b9ccff','#fff1d6','#ffe0b8'];
