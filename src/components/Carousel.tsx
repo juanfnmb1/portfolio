@@ -22,6 +22,22 @@ function slideOffset(track: HTMLElement, i: number): number {
   return slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft
 }
 
+// Where slide i starts, worked out from the layout alone (not from the
+// current scroll), and never past the end of the strip. Used after the
+// carousel changes size, when the scroll position can't be trusted: an
+// iPhone turned upright can still report the old, wider scroll position,
+// which sits past the last image and shows only empty space.
+function restingOffset(track: HTMLElement, i: number): number {
+  const slide = track.children[i] as HTMLElement | undefined
+  const first = track.children[0] as HTMLElement | undefined
+  if (!slide || !first) return 0
+  const end = track.scrollWidth - track.clientWidth
+  // Distance from the first slide: the same however far the strip is
+  // scrolled, and exact to the fraction of a pixel.
+  const distance = slide.getBoundingClientRect().left - first.getBoundingClientRect().left
+  return Math.max(0, Math.min(distance, end))
+}
+
 function nearestSlide(track: HTMLElement, count: number): number {
   let best = 0
   for (let i = 1; i < count; i++) {
@@ -71,19 +87,37 @@ export function Carousel({ images, label }: { images: EntryImage[]; label: strin
 
   // When the carousel changes width (turning a phone sideways and back,
   // leaving a full-screen video), the browser keeps the old scroll position
-  // in pixels, and the slides can end up half on, half off. Jump straight
-  // back to the slide you were on whenever the width changes.
+  // in pixels: slides can end up half on, half off, and the last image can
+  // end up scrolled clean out of view. Put the slide you were on back in
+  // place whenever the width changes.
   useEffect(() => {
     const track = trackRef.current
     if (!track || !multiple) return
     let lastWidth = track.clientWidth
+    let frame = 0
+    let lateTimer = 0
+    // Setting scrollLeft directly jumps with no animation and works in every
+    // browser (older iPhone Safari rejects scrollTo's 'instant' option).
+    const realign = () => {
+      track.scrollLeft = restingOffset(track, indexRef.current)
+    }
     const observer = new ResizeObserver(() => {
       if (track.clientWidth === lastWidth) return
       lastWidth = track.clientWidth
-      track.scrollTo({ left: slideOffset(track, indexRef.current), behavior: 'instant' })
+      realign()
+      // Phones finish laying out a rotation over a few frames, so line it
+      // up again once things have settled.
+      cancelAnimationFrame(frame)
+      window.clearTimeout(lateTimer)
+      frame = requestAnimationFrame(realign)
+      lateTimer = window.setTimeout(realign, 400)
     })
     observer.observe(track)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      window.clearTimeout(lateTimer)
+    }
   }, [multiple])
 
   // When you move to another slide, stop any video that was playing on the
