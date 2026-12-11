@@ -237,15 +237,16 @@ export const entries: Entry[] = [
       { label: 'Responsive design', icon: 'devices' },
     ],
     body: [
-      'As a Junior Web Designer at Ripley’s Believe It or Not!, I developed and maintained web pages using Directus, a headless content management system. I contributed to promotional campaigns such as Shark Week and Canada Day, developing custom landing pages and HTML/CSS emails while supporting SMS campaigns. I also collaborated with different departments to deliver website enhancements and improve the overall user experience.',
-      'Beyond the web, I also worked with the marketing team, who included me in their marketing videos.',
+      'As a Junior Web Designer at Ripley’s Believe It or Not!, I designed, managed, and maintained web pages using Directus, a headless content management system (CMS), supporting a website spanning over 80 attractions worldwide.',
+      'I contributed to promotional campaigns such as Shark Week and Canada Day, creating custom landing pages and HTML/CSS emails while supporting SMS campaigns. I also collaborated with different departments to implement website enhancements, optimize responsive layouts, and improve the overall user experience.',
+      'Beyond my web-related responsibilities, I also collaborated with the marketing team and appeared in several of their promotional videos.',
     ],
     highlights: [],
     images: [
       {
         src: 'images/ripleys/ripleys-locations.webp',
         alt: 'The Ripley’s website’s Explore our Locations page, with attraction cards on the left and a map of locations across North America on the right.',
-        caption: 'The Ripley’s website, which I helped develop and maintain across 80+ attractions worldwide.',
+        caption: 'The Ripley’s website, where I contributed to web design, content management, and maintenance across over 80 attractions worldwide.',
         href: 'https://www.ripleys.com/',
       },
       {
