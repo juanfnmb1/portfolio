@@ -172,7 +172,7 @@ export const entries: Entry[] = [
     ],
     highlights: [
       'Plan software architecture and design databases.',
-      'Build features across the stack in TypeScript, Next.js and Python, and integrate services through APIs and webhooks.',
+      'Build features across the full stack using technologies such as TypeScript, Next.js, React, Vue.js, and Python, while integrating services through APIs and webhooks.',
       'Develop agentic AI features across voice calls, text messages and email follow-ups, improving the prompts and tools the agents use with leads.',
       'Run functional and regression tests, validate API responses, and verify fixes before release.',
       'Help maintain live production apps and work with customer support to fix bugs users report.',
