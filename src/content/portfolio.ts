@@ -64,7 +64,8 @@ export type EntryImage = {
  * - src: the "src" from the embed code the site gives you
  * - height: the height from that embed code, in pixels
  */
-export type EntryEmbed = { src: string; title: string; caption: string; height: number }
+/** heading: optional bold line shown above the caption, like the image titles. */
+export type EntryEmbed = { src: string; title: string; caption: string; height: number; heading?: string }
 
 /** A point on the constellation, in percent of the drawing area (0–100). */
 type Point = { x: number; y: number }
@@ -195,11 +196,13 @@ export const entries: Entry[] = [
       {
         src: 'images/lpt/fallcon-website.webp',
         alt: 'FallCon Legacy promotional website by LPT Realty, with the headline "Your definition of success gets written here," a Purchase Tickets button and the event dates in Lakeland, Florida.',
+        title: 'FallCon Promotional Website',
         caption: 'A FallCon promotional website I helped build to support ticket sales and attract sponsors, working on both its frontend and backend components.',
       },
       {
         src: 'images/lpt/fallcon-event.webp',
         alt: 'Juan wearing a staff badge, standing next to a large lit-up "lpt realty — Brokerage for Life" sign at the FallCon Legacy conference.',
+        title: 'On Site at FallCon 2026',
         caption: 'At FallCon in Lakeland, Florida, supporting the internal FallCon dashboard our team developed to help run operations at the event.',
       },
     ],
@@ -281,23 +284,27 @@ export const entries: Entry[] = [
       {
         src: 'images/ripleys/ripleys-locations.webp',
         alt: 'The Ripley’s website’s Explore our Locations page, with attraction cards on the left and a map of locations across North America on the right.',
+        title: 'Ripley’s Website',
         caption: 'The Ripley’s website, where I contributed to web design, content management, and maintenance across over 80 attractions worldwide.',
         href: 'https://www.ripleys.com/',
       },
       {
         src: 'images/ripleys/shark-week.webp',
         alt: 'Shark Week landing page for Ripley’s Aquarium of Myrtle Beach, with sharks swimming over a reef in the header.',
+        title: 'Shark Week Landing Page',
         caption: 'A Shark Week landing page I created for Ripley’s Aquarium of Myrtle Beach, in partnership with the Discovery Channel.',
       },
       {
         src: 'images/ripleys/canada-day.webp',
         alt: 'Canada Day promotion page for Ripley’s Aquarium of Canada, with a red maple leaf header.',
+        title: 'Canada Day Landing Page',
         caption: 'A Canada Day landing page I created for Ripley’s Aquarium of Canada.',
       },
     ],
     embed: {
       src: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7407217633978241025?collapsed=1',
       title: 'LinkedIn post: a montage of Ripley’s marketing videos I appeared in',
+      heading: 'Ripley’s Marketing Videos',
       caption: 'A quick montage of Ripley’s marketing videos I appeared in, posted on LinkedIn.',
       height: 875,
     },
@@ -330,6 +337,7 @@ export const entries: Entry[] = [
       {
         src: 'images/ucf/graduation.webp',
         alt: 'Juan in a cap and gown with a gold Summa Cum Laude cord and UCF stole, holding his diploma in front of a UCF Alumni backdrop.',
+        title: 'Summa Cum Laude Graduate',
         caption: 'Graduation day at UCF, May 2025.',
       },
       {

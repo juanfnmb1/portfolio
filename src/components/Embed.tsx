@@ -39,7 +39,11 @@ export function Embed({ embed }: { embed: EntryEmbed }) {
           style={{ transform: `scale(${scale})` }}
         />
       </div>
-      <figcaption>{embed.caption}</figcaption>
+      <figcaption>
+        {/* Optional bold heading, styled like the carousel image titles. */}
+        {embed.heading && <strong className="carousel__caption-title">{embed.heading}</strong>}
+        {embed.caption}
+      </figcaption>
     </figure>
   )
 }
