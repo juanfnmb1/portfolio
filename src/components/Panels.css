@@ -58,9 +58,9 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 48px;
+  min-height: 44px; /* still a comfortable tap size */
   flex: none;
-  margin-top: 4px;
+  margin-top: 0;
   border: 0;
   background: none;
   color: var(--text);
