@@ -256,12 +256,12 @@ export const entries: Entry[] = [
     position: { desktop: { x: 66, y: 50 }, mobile: { x: 68, y: 49 } },
     title: 'Ripley’s Believe It or Not!',
     role: 'Junior Web Designer',
-    headline: 'Web design and development on a global scale',
+    headline: 'Web design and development for a global brand',
     summary:
-      'I contributed to the development and maintenance of digital experiences supporting over 80 attractions worldwide.',
+      'I contributed to the design and maintenance of large-scale web experiences supporting over 80 attractions worldwide.',
     skills: [
       { label: 'Web Design & Development', icon: 'code' },
-      { label: 'Landing Pages & HTML/CSS Emails', icon: 'mail' },
+      { label: 'HTML/CSS Email Development', icon: 'mail' },
       { label: 'Content Management Systems', icon: 'database' },
       { label: 'Responsive Design', icon: 'devices' },
     ],
