@@ -168,7 +168,7 @@ export const entries: Entry[] = [
     body: [
       'My work at LPT Realty ranges from building marketing websites and internal dashboards to contributing to enterprise software for Speculo, an AI company acquired by LPT Aperture Holdings.',
       'For Speculo, I’ve worked on projects such as building and releasing features that enrich lead data through third-party APIs and developing and testing CRM integrations with platforms like Follow Up Boss. I also help maintain AI voice agents used for lead outreach and assist in releasing new versions to clients. I’ve also contributed to backend architecture decisions involving data storage and query performance.',
-      'For FallCon 2026, an event LPT hosts for real estate agents across the company, I helped build a dashboard where staff could check the live schedule, find key event information, and see where help was needed. Vendors could scan attendee badges, and the system automatically emailed each vendor their collected leads at the end of each event day. I also helped build the event’s marketing website to support ticket sales and sponsorships.',
+      'For FallCon 2026, an event LPT hosts for real estate agents across the company, I helped build a dashboard where staff could check the live schedule, find key event information, and see where help was needed. Vendors could scan attendee badges, and the system automatically emailed each vendor their collected leads at the end of each event day. I also helped build one of the event’s marketing websites to support ticket sales and sponsorships.',
     ],
     highlights: [
       'Plan software architecture and design databases.',
