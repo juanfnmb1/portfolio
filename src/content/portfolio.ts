@@ -32,6 +32,7 @@ export type IconName =
   | 'store'
   | 'shield'
   | 'pulse'
+  | 'phone'
 
 export type Skill = { label: string; icon: IconName }
 
@@ -298,22 +299,42 @@ export const entries: Entry[] = [
     starLabel: ['UCF (B.A.)'],
     position: { desktop: { x: 48, y: 71 }, mobile: { x: 50, y: 70 } },
     title: 'University of Central Florida',
-    role: 'Bachelor’s in Digital Media',
-    detail: 'Web Development focus · Minor in Film',
-    headline: 'Graduated summa cum laude',
+    shortTitle: 'UCF',
+    role: 'Bachelor of Arts in Digital Media',
+    detail: 'Web Development Focus · Minor in Film',
+    headline: 'Building the foundation of my career',
     summary:
-      'I earned a bachelor’s in Digital Media with a focus on web development and a minor in film, graduating summa cum laude.',
+      'My time at the University of Central Florida laid the foundation for my career in software development, combining technical skills with a strong understanding of design and user experience.',
     skills: [
-      { label: 'Web development', icon: 'code' },
-      { label: 'Visual design', icon: 'pen' },
-      { label: 'Film', icon: 'film' },
+      { label: 'Full-stack web development', icon: 'code' },
+      { label: 'Relational & non-relational databases', icon: 'database' },
+      { label: 'Mobile application development', icon: 'phone' },
+      { label: 'Responsive web design', icon: 'devices' },
+      { label: 'UI/UX design & prototyping', icon: 'layout' },
     ],
     body: [
-      'My focus was web development: designing and building for the browser, from layout and visual design to interactive work.',
-      'A minor in film rounded that out with an eye for visual storytelling.',
+      'Throughout my undergraduate studies, I gained experience with technologies such as HTML, CSS, JavaScript, React, React Native, Node.js, and database management systems. I learned how to build responsive websites, develop full-stack applications, and design intuitive digital experiences.',
+      'One of the highlights of my undergraduate experience was serving as Lead Full-Stack Developer on my senior capstone project, Thriftly, an e-commerce platform for thrifted and upcycled clothing. I worked on both the frontend and backend of the application while also taking on a leadership role in the design of its high-fidelity prototype.',
+      'I graduated Summa Cum Laude with a 3.98 GPA, having earned multiple President’s Honor Roll distinctions and a full-ride Florida Bright Futures Scholarship.',
     ],
     highlights: [],
-    images: [], // No images → the image area is hidden for this entry.
+    images: [
+      {
+        src: 'images/ucf/graduation.webp',
+        alt: 'Juan in a cap and gown with a gold Summa Cum Laude cord and UCF stole, holding his diploma in front of a UCF Alumni backdrop.',
+        caption: 'Graduating Summa Cum Laude from the University of Central Florida in May 2025 with a 3.98 GPA.',
+      },
+      {
+        src: 'images/ucf/thriftly-home.webp',
+        alt: 'Thriftly home page with tiles for Upcycled, Thrift Collection, On Sale and New Additions, and a "Why shop with us?" section.',
+        caption: 'A full-stack e-commerce platform for thrifted and upcycled clothing. As Lead Full-Stack Developer, I contributed to both frontend and backend development using HTML, CSS, JavaScript, Bootstrap, Node.js, Express.js, and MySQL. The project started as a high-fidelity Figma prototype and evolved into a functional live website for our final demonstration.',
+      },
+      {
+        src: 'images/ucf/thriftly-products.webp',
+        alt: 'Thriftly women’s thrift page with a Sort by Price button and a grid of clothing items with names and prices.',
+        caption: 'The product inventory page featured dynamically loaded products from a MySQL database, clothing categories, price filters, and shopping cart functionality.',
+      },
+    ],
   },
   {
     id: 'early-work',

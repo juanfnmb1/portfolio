@@ -156,6 +156,13 @@ export function Icon({ name, size = 18 }: { name: Name; size?: number }) {
           <path d="M3 12h4l2-5 3.5 10 2.5-6.5 1.5 1.5H21" />
         </svg>
       )
+    case 'phone': // a smartphone = mobile apps
+      return (
+        <svg {...common}>
+          <rect x="7" y="3" width="10" height="18" rx="2" />
+          <path d="M11 18h2" />
+        </svg>
+      )
     case 'python': // two interlocking rounded halves, a nod to the Python logo
       return (
         <svg {...common}>
