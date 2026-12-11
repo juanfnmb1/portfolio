@@ -128,6 +128,21 @@ export function Icon({ name, size = 18 }: { name: Name; size?: number }) {
           <path d="M18.5 17.8h.5" />
         </svg>
       )
+    case 'megaphone': // a megaphone = marketing
+      return (
+        <svg {...common}>
+          <path d="M3.5 10v4a1 1 0 0 0 1 1H7l7 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z" />
+          <path d="M7 15l1.2 4.5h2.3L9.6 15.6M17.5 9.5a3.5 3.5 0 0 1 0 5" />
+        </svg>
+      )
+    case 'store': // a small shop front = small businesses
+      return (
+        <svg {...common}>
+          <path d="M4 9.5V20h16V9.5" />
+          <path d="M3 9.5l1.6-5h14.8l1.6 5a2.6 2.6 0 0 1-4.5 1.6 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 9.5z" />
+          <path d="M10 20v-5h4v5" />
+        </svg>
+      )
     case 'python': // two interlocking rounded halves, a nod to the Python logo
       return (
         <svg {...common}>

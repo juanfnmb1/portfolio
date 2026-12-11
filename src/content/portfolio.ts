@@ -28,6 +28,8 @@ export type IconName =
   | 'bot'
   | 'mail'
   | 'devices'
+  | 'megaphone'
+  | 'store'
 
 export type Skill = { label: string; icon: IconName }
 
@@ -287,28 +289,43 @@ export const entries: Entry[] = [
     images: [], // No images → the image area is hidden for this entry.
   },
   {
-    id: 'origin',
-    starLabel: ['Origin'],
+    id: 'early-work',
+    starLabel: ['Early Work'],
     position: { desktop: { x: 22, y: 90 }, mobile: { x: 20, y: 91 } },
-    title: 'Hi, I’m Juan',
-    role: 'Where it started',
-    headline: 'From design to full-stack development',
-    // PLACEHOLDER — a starting draft built only from the facts above.
-    // Rewrite in your own voice: how you got into this, what you enjoy.
+    title: 'Early Work',
+    role: 'Freelance Web Design & Digital Services',
+    headline: 'Where it all started',
     summary:
-      'I started out in digital media and web design, and now I build full-stack web applications while studying AI at Georgia Tech.',
+      'My interest in web design began with helping small businesses establish their digital presence.',
     skills: [
-      { label: 'Design background', icon: 'pen' },
-      { label: 'Full-stack', icon: 'code' },
-      { label: 'AI', icon: 'brain' },
+      { label: 'Web design & development', icon: 'code' },
+      { label: 'Digital marketing', icon: 'megaphone' },
+      { label: 'Branding', icon: 'pen' },
+      { label: 'Small business solutions', icon: 'store' },
     ],
-    // PLACEHOLDER — draft paragraphs. Replace with your own story.
     body: [
-      'My path into software started with design. Studying digital media at UCF taught me to care about how things look and feel on screen, and designing for the web at Ripley’s put that into practice.',
-      'Today I’m a full-stack developer at LPT Realty, building the features, data and integrations behind web applications, and I’m studying artificial intelligence at Georgia Tech to keep going deeper.',
+      'Through my freelance brand, My Design USA, I worked with small businesses and independent professionals across various industries, including mechanics, car dealerships, healthcare providers, and financial advisors. I helped them establish and strengthen their online presence through website development, digital marketing, and branding.',
+      'I pursued freelance work alongside my academic and professional development, applying my knowledge to real-world projects. Working directly with business owners taught me to understand their needs and develop practical digital solutions, laying the foundation for my career in web development and software engineering.',
     ],
     highlights: [],
-    images: [],
+    images: [
+      {
+        src: 'images/early-work/my-design-usa.webp',
+        alt: 'My Design USA “Sobre Nosotros” (About Us) page in Spanish, with a description of the brand and a black-and-white graduation photo of Juan.',
+        caption: 'My independent freelance brand, created to help small businesses establish their online presence through web design, branding, and digital services.',
+        href: 'https://coffeecornersite.my.canva.site/my-design-usa',
+      },
+      {
+        src: 'images/early-work/genuine-auto-sale.webp',
+        alt: 'Genuine Auto Sale website home page, with a banner of cars, a featured blue sedan, and English and Spanish taglines.',
+        caption: 'A bilingual website designed for a local car dealership to showcase its vehicle inventory and business information.',
+      },
+      {
+        src: 'images/early-work/pinnacle-legacy-advisors.webp',
+        alt: 'Pinnacle Legacy Advisors page titled “What is NIL?”, with an explanation of name, image and likeness next to a photo of a football player catching a pass.',
+        caption: 'A website designed for a financial advisory firm serving college football players, with a focus on NIL opportunities and financial education.',
+      },
+    ],
     showContactLinks: true,
   },
 ]
