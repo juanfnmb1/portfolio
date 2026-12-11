@@ -103,11 +103,6 @@
   white-space: nowrap;
 }
 
-/* Résumé keeps its underline, as in the mockup. */
-.header-link--resume span:first-child {
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 2px;
-}
 .header-link:hover {
   color: var(--gold-bright);
 }
@@ -137,9 +132,6 @@
     width: auto;
     height: auto;
     clip-path: none;
-  }
-  .header-link--resume {
-    font-size: 1.45rem;
   }
 }
 

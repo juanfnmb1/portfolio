@@ -133,7 +133,7 @@ export const links = {
     placeholder: false,
   },
   resume: {
-    label: 'Résumé',
+    label: 'Resume',
     // Google Drive share link (anyone with the link can view).
     href: 'https://drive.google.com/file/d/117UduGEFA7d8ZHV9NA9WhH-rLdValf7F/view?usp=sharing',
     placeholder: false,
