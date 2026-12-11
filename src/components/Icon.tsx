@@ -163,6 +163,13 @@ export function Icon({ name, size = 18 }: { name: Name; size?: number }) {
           <path d="M11 18h2" />
         </svg>
       )
+    case 'terminal': // a terminal prompt = AI coding tools
+      return (
+        <svg {...common}>
+          <rect x="3" y="4.5" width="18" height="15" rx="2" />
+          <path d="M7 10l3 2.5L7 15M12.5 15H17" />
+        </svg>
+      )
     case 'python': // two interlocking rounded halves, a nod to the Python logo
       return (
         <svg {...common}>

@@ -33,6 +33,7 @@ export type IconName =
   | 'shield'
   | 'pulse'
   | 'phone'
+  | 'terminal'
 
 export type Skill = { label: string; icon: IconName }
 
@@ -161,6 +162,7 @@ export const entries: Entry[] = [
       { label: 'Python', icon: 'python' },
       { label: 'API Integrations', icon: 'plug' },
       { label: 'Webhooks', icon: 'webhook' },
+      { label: 'Claude Code & Codex', icon: 'terminal' },
     ],
     // Juan's own copy (12-10). He chose what to share here.
     body: [
