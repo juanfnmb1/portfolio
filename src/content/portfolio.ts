@@ -228,7 +228,7 @@ export const entries: Entry[] = [
         src: 'images/georgia-tech/power-grid.webp',
         alt: 'Grid Simulator app showing the Billing Cycle page: revenue, power rate, customer and consumption totals, and a customer billing table.',
         title: 'Power Grid Management System',
-        caption: 'A full-stack application built with Java, Spring Boot, React, and MongoDB to simulate and manage power grid operations. The project included software architecture planning and Unified Modeling Language (UML) diagrams.',
+        caption: 'A full-stack application built with Java, Spring Boot, React, and MongoDB to simulate and manage a power grid system. Beyond development, the project also involved software architecture planning, system design, and the creation of Unified Modeling Language (UML) diagrams.',
       },
       {
         src: 'images/georgia-tech/med-inventory.webp',
